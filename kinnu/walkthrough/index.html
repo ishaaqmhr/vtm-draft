@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kinnu SQE: visual walkthrough</title>
+<meta name="description" content="The SQE page, live ads, Instagram, the App Store page and the January sitting, from public pages only.">
+<meta property="og:title" content="Kinnu SQE: visual walkthrough">
+<meta property="og:description" content="The SQE page, live ads, Instagram, the App Store page and the January sitting, captured 27 November 2026.">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Zilla+Slab:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFAF2; --paper2:#F1ECE4; --ink:#202E2B; --ink2:#46524D; --ink3:#5C6861;
+  --teal:#216979; --gold:#EDC348; --rule:rgba(32,46,43,.12);
+  --night:#203C36; --night2:#2A4A43; --cream:#FFFAF2; --nink2:#CFDDD8; --nink3:#A9BEB8; --mint:#A7D5CF; --nrule:rgba(255,250,242,.16);
+  --ease:cubic-bezier(.22,1,.36,1);
+  --g:16px; --bar:56px;
+}
+@media(min-width:720px){:root{--g:32px}}
+@media(min-width:1100px){:root{--g:48px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:Figtree,ui-sans-serif,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+ol,ul{list-style:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.night :focus-visible,.bar.is-night :focus-visible{outline-color:var(--gold)}
+.page{position:relative;overflow-x:clip}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);background:rgba(255,250,242,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);color:var(--ink);transition:background-color .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease)}
+.bar.is-night{background:rgba(32,60,54,.94);color:var(--cream);border-color:var(--nrule)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 var(--g);height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;flex:0 0 auto}
+.brand .dot{width:12px;height:12px;border-radius:3px;background:var(--teal);flex:none;transition:background-color .6s var(--ease)}
+.bar.is-night .brand .dot{background:var(--mint)}
+.brand b{font-weight:700;font-size:15px;white-space:nowrap}
+.brand i{font-style:normal;font-weight:500;font-size:15px;color:var(--ink3);padding-left:10px;border-left:1px solid currentColor;margin-left:2px;display:none;transition:color .6s var(--ease)}
+.bar.is-night .brand i{color:var(--nink3)}
+@media(min-width:560px){.brand i{display:inline}}
+.nav{display:none}
+.nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;font-weight:600;font-size:14px;color:var(--ink2);text-decoration:none;position:relative;font-variant-numeric:tabular-nums;transition:color .6s var(--ease)}
+.bar.is-night .nav a{color:var(--nink2)}
+.nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:11px;height:7px;background:var(--gold);opacity:0;z-index:-1}
+.nav a[aria-current="true"]{color:var(--ink)}
+.bar.is-night .nav a[aria-current="true"]{color:var(--cream)}
+.nav a[aria-current="true"]::after{opacity:.85}
+.curr{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
+.curr b{font-weight:700}
+@media(min-width:760px){.nav{display:flex}.curr{display:none}}
+
+/* layout */
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--g)}
+.sec{display:flex;flex-direction:column}
+.margin{display:contents}
+.m-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:18px}
+.m-num{font-family:"Zilla Slab",Georgia,serif;font-weight:600;font-size:30px;line-height:1;color:var(--teal);font-variant-numeric:lining-nums}
+.m-name{font-weight:700;font-size:15px}
+.m-date{font-weight:400;font-size:13px;color:var(--ink3);flex-basis:100%}
+.m-src{order:3;margin-top:40px;font-size:13px;color:var(--ink2);font-weight:500}
+.m-src span{color:var(--ink3);font-weight:500;margin-right:6px}
+.m-src ul{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:2px}
+.m-src a{text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:6px 0}
+.main{min-width:0}
+@media(min-width:1000px){
+  .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 48px;align-items:start}
+  .margin{display:block;position:sticky;top:84px}
+  .m-info{display:block;margin-bottom:0}
+  .m-num{display:block;font-size:46px;margin-bottom:10px}
+  .m-name{display:block}
+  .m-date{display:block;margin-top:4px}
+  .m-src{margin-top:18px}
+  .m-src ul{display:block}
+  .m-src li{margin-top:2px}
+  .m-src a{padding:3px 0}
+}
+section{scroll-margin-top:var(--bar)}
+.pad{padding-top:72px;padding-bottom:72px}
+@media(min-width:1000px){.pad{padding-top:112px;padding-bottom:112px}}
+.day section+section{border-top:1px solid var(--rule)}
+.hero{padding:64px 0 72px;scroll-margin-top:var(--bar)}
+@media(min-width:1000px){.hero{padding:100px 0 92px}}
+
+/* type */
+h1,h2{font-family:"Zilla Slab",Georgia,serif;font-weight:600;display:flex;flex-direction:column}
+h1{font-size:clamp(42px,7.4vw,86px);line-height:1.02;letter-spacing:-.02em;max-width:22ch}
+h2{font-size:clamp(30px,4.6vw,50px);line-height:1.08;letter-spacing:-.015em;max-width:22ch;margin-bottom:44px}
+.l1{color:var(--ink)}.l2{color:var(--teal)}
+.night .l1{color:var(--cream)}.night .l2{color:var(--mint)}
+h3{font-weight:700;font-size:17px;line-height:1.3}
+.sub{margin-top:72px}
+.sub>h3.t{font-size:22px;margin-bottom:28px;max-width:34ch}
+.lede{font-size:20px;line-height:1.5;color:var(--ink2);max-width:46ch;margin-top:28px}
+mark{color:inherit;background:linear-gradient(transparent 58%,rgba(237,195,72,.6) 58%,rgba(237,195,72,.6) 92%,transparent 92%) no-repeat;background-size:100% 100%;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js mark{background-size:0% 100%;transition:background-size .7s var(--ease) .25s}
+.js .seen mark{background-size:100% 100%}
+.night mark{background:linear-gradient(transparent 80%,var(--gold) 80%,var(--gold) 93%,transparent 93%) no-repeat;background-size:100% 100%;color:var(--cream);padding-bottom:2px}
+.js .night mark{background-size:0% 100%}
+.js .night .seen mark{background-size:100% 100%}
+
+/* contents */
+.toc{margin-top:56px;border-top:1px solid var(--rule)}
+@media(min-width:760px){.toc{columns:2;column-gap:48px}}
+.toc li{break-inside:avoid;border-bottom:1px solid var(--rule)}
+.toc a{display:flex;align-items:baseline;gap:16px;padding:14px 0;text-decoration:none;min-height:56px}
+.tn{font-family:"Zilla Slab",Georgia,serif;font-weight:600;font-size:22px;color:var(--teal);font-variant-numeric:lining-nums tabular-nums;min-width:30px}
+.tt{font-weight:600;font-size:18px;color:var(--ink)}
+
+/* numbers */
+.big{font-family:"Zilla Slab",Georgia,serif;font-weight:600;font-size:clamp(56px,10vw,112px);line-height:.92;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.night .big{color:var(--cream)}
+.blabel{font-weight:500;font-size:15px;color:var(--ink2);max-width:30ch;margin-top:12px;line-height:1.45}
+.night .blabel{color:var(--nink2)}
+.facts{border-top:1px solid var(--rule);margin-top:36px;padding-top:16px;font-weight:500;font-size:15px;color:var(--ink2);max-width:80ch;line-height:1.6}
+.night .facts{border-color:var(--nrule);color:var(--nink2)}
+
+/* standing list */
+.standing{margin-top:64px}
+.standing ul{margin-top:16px;display:grid;gap:10px 40px}
+@media(min-width:760px){.standing ul{grid-template-columns:1fr 1fr}}
+.standing li{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--ink2)}
+.standing svg{width:10px;height:10px;flex:none;color:var(--teal)}
+
+/* figures, markers, notes */
+.fig{position:relative;margin:0}
+.bf{border:1px solid var(--rule);border-radius:8px;background:#fff}
+.bf .u2{height:30px;background:var(--paper2);display:flex;align-items:center;padding:0 12px;font-weight:500;font-size:12px;color:var(--ink3);border-bottom:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px 8px 0 0}
+.iw{position:relative;display:block}
+.iw img{width:100%;height:auto;border-radius:0 0 7px 7px}
+.zoom{display:block;text-decoration:none;cursor:zoom-in}
+.cap{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.45}
+.night .cap{color:var(--nink3)}
+.mk{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px/26px Figtree,sans-serif;text-align:center;transform:translate(-50%,-50%);font-variant-numeric:tabular-nums;z-index:2;box-shadow:0 0 0 2px #fff}
+.notes{display:grid;gap:12px}
+.notes li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:16px;color:var(--ink2);line-height:1.5}
+.notes b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.notes.two{gap:12px 40px;margin-top:28px}
+@media(min-width:760px){.notes.two{grid-template-columns:1fr 1fr}}
+.duo{display:grid;gap:28px}
+@media(min-width:1000px){.duo{grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:40px;align-items:start}}
+.duo .fig{max-width:620px}
+
+/* store gallery */
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--g));padding:12px var(--g) 8px;scroll-padding:0 var(--g);-webkit-overflow-scrolling:touch;--gh:300px}
+@media(min-width:1000px){.gal{--gh:340px;margin:0;padding-left:0;padding-right:0;scroll-padding:0;overflow:visible}}
+.gal figure{flex:none;scroll-snap-align:start;margin:0}
+.gal img{height:var(--gh);width:auto;border-radius:14px;border:1px solid var(--rule)}
+.gal figcaption{font-weight:600;font-size:13px;color:var(--ink2);margin-top:10px;max-width:calc(var(--gh)*.46);line-height:1.35}
+.gal figcaption span{display:block;font-weight:400;color:var(--ink3)}
+.hint{font-size:13px;color:var(--ink3);margin-top:4px}
+@media(min-width:1000px){.hint{display:none}}
+.plain{display:grid;gap:12px;font-size:16px;color:var(--ink2);margin-top:28px;max-width:60ch}
+.plain li+li{border-top:1px solid var(--rule);padding-top:12px}
+
+/* night */
+.night{background:var(--night);color:var(--cream);position:relative}
+.night .m-num{color:var(--mint)}
+.night .m-date{color:var(--nink3)}
+.night .m-src{color:var(--nink2)}
+.night .m-src span{color:var(--nink3)}
+.count{margin-bottom:56px}
+.tl{display:grid;gap:0;margin-top:8px}
+.tl li{position:relative;padding:0 0 32px 32px;font-weight:500;font-size:15px;color:var(--nink2);line-height:1.4}
+.tl li::before{content:"";position:absolute;left:4px;top:12px;bottom:-4px;width:1px;background:var(--nrule)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;border:1px solid var(--cream);background:var(--night)}
+.tl li.on{color:var(--cream)}
+.tl li.on::after{background:var(--gold);border-color:var(--gold);width:11px;height:11px;left:-1px;top:4px}
+.tl li.rng::before{width:4px;left:2px;background:var(--gold)}
+.tlnote{margin-top:16px;font-size:16px;color:var(--nink2);max-width:62ch}
+@media(min-width:760px){
+  .tl{grid-template-columns:repeat(4,1fr)}
+  .tl li{padding:28px 16px 0 0}
+  .tl li::before{left:0;right:0;top:5px;bottom:auto;width:auto;height:1px;background:var(--nrule)}
+  .tl li.rng::before{width:auto;height:4px;left:0;top:3px}
+  .tl li::after{left:0;top:1px}
+  .tl li.on::after{left:-1px;top:0}
+}
+.n2{margin-top:88px}
+.duo>*,.main>*{min-width:0}
+
+footer{border-top:1px solid var(--rule);padding:40px 0 56px;font-size:13px;color:var(--ink3);line-height:1.6}
+footer p{max-width:70ch}
+footer p+p{margin-top:6px}
+footer .by{font-size:15px;color:var(--ink);font-weight:600}
+footer .by a{text-decoration:underline;text-underline-offset:2px}
+
+/* motion */
+.js [data-reveal]{opacity:0;transform:translateY(10px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:calc(var(--i,0)*40ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js [data-reveal]{opacity:1;transform:none}
+  .js mark,.js .night mark{background-size:100% 100%}
+}
+/* gap + cost line */
+.cost{margin-top:28px;border-left:3px solid var(--teal);padding:4px 0 4px 18px;max-width:62ch}
+.cost span{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.cost p{font-size:18px;line-height:1.5;color:var(--ink);font-weight:500}
+.night .cost{border-color:var(--gold)}
+.night .cost span{color:var(--gold)}
+.night .cost p{color:var(--cream)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="Kinnu SQE walkthrough, back to the top">
+      <span class="dot" aria-hidden="true"></span>
+      <b>Kinnu SQE</b><i>Walkthrough</i>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#s1">01</a><a href="#s2">02</a><a href="#s3">03</a>
+    </nav>
+    <span class="curr" id="curr" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main class="day" id="top">
+
+<header class="hero" id="hero">
+  <div class="wrap">
+    <h1 data-reveal><span class="l1">Kinnu SQE</span><span class="l2">Visual walkthrough</span></h1>
+    <p class="lede" data-reveal>What we noticed on the SQE page, the ads, Instagram and the App Store, and what each one is costing you right now. Public pages only, captured 27 November 2026.</p>
+    <ol class="toc" data-reveal>
+      <li><a href="#s1"><span class="tn">01</span><span class="tt">Your best proof is hidden</span></a></li>
+      <li><a href="#s2"><span class="tn">02</span><span class="tt">What people see first</span></a></li>
+      <li><a href="#s3"><span class="tn">03</span><span class="tt">Why now</span></a></li>
+    </ol>
+  </div>
+</header>
+
+<!-- 01 -->
+<section id="s1" data-name="Your best proof is hidden" data-n="01">
+  <div class="wrap pad">
+    <div class="sec">
+      <aside class="margin">
+        <div class="m-info"><span class="m-num">01</span><span class="m-name">Your best proof is hidden</span><span class="m-date">Captured 27 Nov 2026</span></div>
+        <div class="m-src"><span>Sources</span><ul>
+          <li><a href="https://www.kinnu.xyz/law/sqe" target="_blank" rel="noopener">kinnu.xyz/law/sqe</a></li>
+          <li><a href="https://www.instagram.com/getkinnuapp/" target="_blank" rel="noopener">Instagram</a></li>
+        </ul></div>
+      </aside>
+      <div class="main">
+        <h2 data-reveal><span class="l1">The product looks the part.</span><span class="l2">Zac’s story only lives on this page.</span></h2>
+
+        <figure class="fig" data-reveal>
+          <div class="bf"><div class="u2">kinnu.xyz/law/sqe</div>
+            <a class="zoom iw" href="assets/sqe-page.jpg" target="_blank" rel="noopener" aria-label="Open the full screenshot of kinnu.xyz/law/sqe">
+              <img src="assets/sqe-page.jpg" width="1200" height="700" alt="The top of kinnu.xyz/law/sqe: headline, free trial button, Zac’s video card and the row of law firm logos">
+              <span class="mk" style="left:51.6%;top:53.5%">1</span>
+              <span class="mk" style="left:10.3%;top:82.9%">2</span>
+            </a>
+          </div>
+          <figcaption class="cap">kinnu.xyz/law/sqe, desktop, 27 Nov 2026</figcaption>
+        </figure>
+        <ol class="notes two" data-reveal>
+          <li><b>1</b><span>‘He paid £25k to use a traditional provider. Then he found Kinnu (and passed top quintile)’</span></li>
+          <li><b>2</b><span>‘Trusted by trainees at’ Mishcon de Reya, Slaughter and May, Freshfields and DLA Piper</span></li>
+        </ol>
+        <div class="cost" data-reveal><span>What it’s costing you</span><p>Your strongest reason to switch only reaches people who already made it to your site. It isn’t in either ad or any Instagram post, so nobody scrolling ever sees it.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2" data-name="What people see first" data-n="02">
+  <div class="wrap pad">
+    <div class="sec">
+      <aside class="margin">
+        <div class="m-info"><span class="m-num">02</span><span class="m-name">What people see first</span><span class="m-date">Captured 27 Nov 2026</span></div>
+        <div class="m-src"><span>Sources</span><ul>
+          <li><a href="https://www.facebook.com/ads/library/?active_status=all&amp;ad_type=all&amp;country=ALL&amp;view_all_page_id=100602852636940&amp;search_type=page" target="_blank" rel="noopener">Meta Ad Library</a></li>
+          <li><a href="https://www.instagram.com/getkinnuapp/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://apps.apple.com/gb/app/kinnu-exam-prep/id6744058329" target="_blank" rel="noopener">App Store UK</a></li>
+        </ul></div>
+      </aside>
+      <div class="main">
+        <h2 data-reveal><span class="l1">Paid ads back on 26 November.</span><span class="l2">Both open on a full case study.</span></h2>
+
+        <figure class="fig" data-reveal>
+          <div class="bf"><div class="u2">facebook.com/ads/library · Kinnu · active ads</div>
+            <a class="zoom iw" href="assets/meta-ads.jpg" target="_blank" rel="noopener" aria-label="Open the full Meta Ad Library screenshot">
+              <img src="assets/meta-ads.jpg" width="924" height="874" alt="Meta Ad Library page for Kinnu showing two active ads, both started 26 November 2026, each a carousel that opens on a slide of small text">
+              <span class="mk" style="left:46.5%;top:50.6%">1</span>
+              <span class="mk" style="left:39%;top:69.6%">2</span>
+              <span class="mk" style="left:4%;top:80.5%">3</span>
+            </a>
+          </div>
+          <figcaption class="cap">Meta Ad Library, active ads, 27 Nov 2026</figcaption>
+        </figure>
+        <ol class="notes two" data-reveal>
+          <li><b>1</b><span>Started 26 Nov 2026, the first paid ads since May 2024</span></li>
+          <li><b>2</b><span>Sharp one-line hooks: ‘A £90,000 dividend. Does the corporation tax bill fall?’</span></li>
+          <li><b>3</b><span>Slide 1 of each: <mark>a full case study in small print</mark>, no video</span></li>
+        </ol>
+        <div class="cost" data-reveal><span>What it’s costing you</span><p>A slide built to be read, in a feed built to be scrolled. You pay for everyone who swipes past before the question even appears.</p></div>
+
+        <div class="sub">
+          <h3 class="t" data-reveal>If they tap through to Instagram</h3>
+          <div class="duo" data-reveal>
+            <figure class="fig">
+              <div class="bf"><div class="u2">instagram.com/getkinnuapp</div>
+                <a class="zoom iw" href="assets/ig-grid.jpg" target="_blank" rel="noopener" aria-label="Open the full Instagram screenshot">
+                  <img src="assets/ig-grid.jpg" width="1080" height="696" alt="The getkinnuapp Instagram profile: 3 posts, two text-heavy case study posts and a Matrix meme">
+                  <span class="mk" style="left:63%;top:13.1%">1</span>
+                  <span class="mk" style="left:4%;top:51.5%">2</span>
+                  <span class="mk" style="left:53%;top:51.5%">3</span>
+                </a>
+              </div>
+              <figcaption class="cap">instagram.com/getkinnuapp, logged out, 27 Nov 2026</figcaption>
+            </figure>
+            <ol class="notes">
+              <li><b>1</b><span>3 posts · 3,522 followers</span></li>
+              <li><b>2</b><span>The two SQE case studies: <mark>1 and 3 likes after 17 hours</mark>, no comments</span></li>
+              <li><b>3</b><span>The 2024 ‘I know kung fu’ Matrix meme</span></li>
+            </ol>
+          </div>
+          <div class="cost" data-reveal><span>What it’s costing you</span><p>Someone curious after an ad lands on three posts, one of them a 2024 meme. It doesn’t look like the product they were just shown, and that’s the moment they decide whether to trust you.</p></div>
+        </div>
+
+        <div class="sub">
+          <h3 class="t" data-reveal>If they go to the App Store</h3>
+          <div class="gal" data-reveal>
+            <figure><img src="assets/store-01.png" width="221" height="480" loading="lazy" decoding="async" alt="App Store screenshot 1: the words SQE, SAT, BCBA and CFA, no app screen"><figcaption>Screenshot 1<span>Four exams, no app</span></figcaption></figure>
+            <figure><img src="assets/store-02.png" width="221" height="480" loading="lazy" decoding="async" alt="App Store screenshot 2: icons, a cohort chart and the Lara AI face, no app screen"><figcaption>Screenshot 2<span>Icons and a chart</span></figcaption></figure>
+            <figure><img src="assets/store-03.png" width="221" height="480" loading="lazy" decoding="async" alt="App Store screenshot 3: a case study question in the app"><figcaption>Screenshot 3<span>First app screen</span></figcaption></figure>
+            <figure><img src="assets/store-06.png" width="221" height="480" loading="lazy" decoding="async" alt="App Store screenshot 6: the Prep Score screen with CFA topics"><figcaption>Screenshot 6<span>Prep Score on CFA topics</span></figcaption></figure>
+          </div>
+          <p class="hint">Swipe for more</p>
+          <div class="cost" data-reveal><span>What it’s costing you</span><p>Someone looking for SQE prep doesn’t see your app until screenshot 3, then sees CFA topics. There’s no preview video either. This is the screen where they decide whether to download.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Night -->
+<div class="night" id="night">
+
+<section id="s3" data-name="Why now" data-n="03">
+  <div class="wrap pad">
+    <div class="sec">
+      <aside class="margin">
+        <div class="m-info"><span class="m-num">03</span><span class="m-name">Why now</span><span class="m-date">SQE1 dates from the SRA calendar</span></div>
+        <div class="m-src"><span>Sources</span><ul>
+          <li><a href="https://www.sra.org.uk/" target="_blank" rel="noopener">SRA</a></li>
+        </ul></div>
+      </aside>
+      <div class="main">
+        <div class="count" id="countBlock" data-reveal>
+          <div class="big" id="days">41</div>
+          <p class="blabel" style="max-width:34ch">days until SQE1 starts on Monday 11 January 2027</p>
+        </div>
+
+        <h2 data-reveal><span class="l1">SQE1 starts on 11 January.</span><span class="l2">Booking closed on 23 November.</span></h2>
+
+        <ol class="tl" aria-label="SQE1 January 2027 timeline" data-reveal>
+          <li class="on">23 Nov · booking closed</li>
+          <li>26 Nov · Kinnu ads back on</li>
+          <li class="rng">11 to 15 Jan · FLK1</li>
+          <li>18 to 22 Jan · FLK2</li>
+        </ol>
+        <div class="cost" data-reveal><span>What it’s costing you</span><p>Everyone sitting in January is booked and in their final weeks right now. They’re choosing their last-minute question bank now, not after 22 January.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="by">Put together by Ishaaq Mehar · <a href="https://visualtruthmedia.com" target="_blank" rel="noopener">Visual Truth Media</a></p>
+    <p>Public pages only, captured 27 November 2026. App Store screenshots from the UK store.</p>
+  </div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('bar');
+  var night = document.getElementById('night');
+  var curr = document.getElementById('curr');
+  var navLinks = document.querySelectorAll('.nav a');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id^="s"]'));
+  var stops = [document.getElementById('hero')].concat(secs);
+
+  // live countdown to FLK1 (11 Jan 2027), counted from the viewer's today
+  var daysEl = document.getElementById('days');
+  if (daysEl) {
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = Math.round((new Date(2027, 0, 11) - today) / 864e5);
+    if (d > 0) daysEl.textContent = d;
+    else document.getElementById('countBlock').style.display = 'none';
+  }
+
+  // stagger index
+  document.querySelectorAll('.main, .hero .wrap').forEach(function(p){
+    var i = 0;
+    Array.prototype.forEach.call(p.children, function(c){
+      if (c.hasAttribute('data-reveal')) { c.style.setProperty('--i', Math.min(i, 6)); i++; }
+    });
+  });
+
+  // reveal
+  var els = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold: 0.15});
+    els.forEach(function(el){ io.observe(el); });
+    var sio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('seen'); sio.unobserve(e.target); } });
+    }, {threshold: 0.1});
+    secs.forEach(function(s){ sio.observe(s); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+    secs.forEach(function(s){ s.classList.add('seen'); });
+  }
+
+  // bar state and current section
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var r = night.getBoundingClientRect();
+    bar.classList.toggle('is-night', r.top < 56 && r.bottom > 0);
+    var cur = -1;
+    for (var i = 0; i < secs.length; i++) {
+      if (secs[i].getBoundingClientRect().top <= 120) cur = i;
+    }
+    navLinks.forEach(function(a, i){ if (i === cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    if (cur >= 0) { var s = secs[cur]; curr.innerHTML = '<b>' + s.getAttribute('data-n') + '</b> ' + s.getAttribute('data-name'); }
+    else curr.textContent = '';
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+
+  // keyboard: 1-3 jump to a section, arrows step through
+  function go(el){ el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    var t = e.target, tag = t && t.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable)) return;
+    if (/^[1-3]$/.test(e.key)) { e.preventDefault(); go(secs[+e.key - 1]); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      if (t && t.classList && t.classList.contains('gal')) return;
+      var idx = 0;
+      for (var i = 0; i < stops.length; i++) { if (stops[i].getBoundingClientRect().top <= 120) idx = i; }
+      var next = e.key === 'ArrowRight' ? Math.min(idx + 1, stops.length - 1) : Math.max(idx - 1, 0);
+      e.preventDefault(); go(stops[next]);
+    }
+  });
+})();
+</script>
+<script src="/vtm-track.js" data-slug="kinnu-walkthrough" defer></script>
+</body>
+</html>
