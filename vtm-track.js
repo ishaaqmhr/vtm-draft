@@ -5,6 +5,7 @@
      Without it the page is named from its path: ih-home, ih-design, vtm-home, vtm-languacreative.
    Tracks: open (+ referring site), every link click with its URL, tab hide/show, leave + dwell seconds.
    If the page has a <video>: play, 25/50/75%, ended. If it has #aiBtn: summary click.
+   Optional data-sections="1": each <section id> reached (seen 1.5s+), seconds spent per section, scroll depth 25/50/75/100%.
    Next.js page changes (no reload) count as a new open.
    Own visits: open any page once with ?me=1 and that browser is never counted on that site (?me=0 undoes).
    Fires only on the two live domains, so local previews never count. No cookies, no IP stored. */
@@ -29,6 +30,7 @@
 
   var me = document.currentScript;
   var FIXED = (me && me.getAttribute('data-slug')) || '';
+  var SECTIONS = !!(me && me.getAttribute('data-sections') === '1');
   if (FIXED && !/^[a-z0-9-]{1,40}$/.test(FIXED)) return;
 
   function pathSlug() {
@@ -52,8 +54,8 @@
     } catch (e) { return ''; }
   }
 
-  function send(ev, extra) {
-    var payload = { slug: SLUG, sid: SID, event: ev, sec: Math.round((Date.now() - t0) / 1000), vidSec: vid ? Math.round(vid.currentTime || 0) : 0 };
+  function send(ev, extra, secOverride) {
+    var payload = { slug: SLUG, sid: SID, event: ev, sec: secOverride != null ? secOverride : Math.round((Date.now() - t0) / 1000), vidSec: vid ? Math.round(vid.currentTime || 0) : 0 };
     if (extra) for (var k in extra) if (extra[k]) payload[k] = String(extra[k]).slice(0, k === 'href' ? 200 : 80);
     var body = JSON.stringify(payload);
     try {
@@ -82,6 +84,51 @@
     if (ai && !ai.__vtm) { ai.__vtm = 1; ai.addEventListener('click', function () { first('summary'); }); }
   }
 
+
+  // Opt-in section tracking (data-sections="1"): which sections were read, for how long, and how far down
+  var flushSections = function () {};
+  function watchSections() {
+    if (!SECTIONS || !('IntersectionObserver' in window)) return;
+    var secs = document.querySelectorAll('section[id]');
+    if (!secs.length) return;
+    var base = location.origin + location.pathname + '#';
+    var vis = {}, acc = {}, sent = {}, sentT = {};
+    var th = []; for (var i = 0; i <= 20; i++) th.push(i / 20);
+    var io = new IntersectionObserver(function (es) {
+      var now = Date.now();
+      es.forEach(function (e) {
+        var id = e.target.id;
+        var on = e.isIntersecting && (e.intersectionRatio >= 0.5 || e.intersectionRect.height >= window.innerHeight * 0.4);
+        if (on && !vis[id]) {
+          vis[id] = now;
+          if (!sent[id]) setTimeout(function () { if (vis[id] && !sent[id]) { sent[id] = 1; send('section', { href: base + id }); } }, 1500);
+        } else if (!on && vis[id]) {
+          acc[id] = (acc[id] || 0) + (now - vis[id]); vis[id] = 0;
+        }
+      });
+    }, { threshold: th });
+    Array.prototype.forEach.call(secs, function (s) { io.observe(s); });
+    flushSections = function () {
+      var now = Date.now();
+      for (var id in vis) if (vis[id]) { acc[id] = (acc[id] || 0) + (now - vis[id]); vis[id] = now; }
+      for (var k in acc) {
+        var secN = Math.round(acc[k] / 1000);
+        if (secN >= 2 && secN !== sentT[k]) { sentT[k] = secN; send('stime', { href: base + k }, secN); }
+      }
+    };
+    var ticking = false;
+    function depth() {
+      ticking = false;
+      var doc = document.documentElement;
+      var p = (window.scrollY + window.innerHeight) / Math.max(doc.scrollHeight, 1);
+      if (p >= 0.25) first('s25');
+      if (p >= 0.5) first('s50');
+      if (p >= 0.75) first('s75');
+      if (p >= 0.98) first('s100');
+    }
+    window.addEventListener('scroll', function () { if (!ticking) { ticking = true; setTimeout(depth, 250); } }, { passive: true });
+  }
+
   // Next.js changes page without a reload: close the old page, open the new one (same visit id)
   var lastPath = location.pathname;
   function onNav() {
@@ -101,13 +148,14 @@
   function init() {
     watchMedia();
     send('open', { ref: refHost() });
+    watchSections();
     // Every link click (capture phase so it fires before a new tab opens)
     document.addEventListener('click', function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
       if (a) send('link', { href: a.href });
     }, true);
-    document.addEventListener('visibilitychange', function () { send(document.hidden ? 'tab_hide' : 'tab_show'); });
-    window.addEventListener('pagehide', function () { send('leave'); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) flushSections(); send(document.hidden ? 'tab_hide' : 'tab_show'); });
+    window.addEventListener('pagehide', function () { flushSections(); send('leave'); });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

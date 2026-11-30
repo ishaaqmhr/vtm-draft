@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Ali and Sumaya: test sprint plan</title>
+<meta name="description" content="A four-week sprint to find what works before Ramadan.">
+<meta property="og:title" content="Ali and Sumaya: test sprint plan">
+<meta property="og:description" content="A four-week sprint to find what works before Ramadan.">
+<meta property="og:image" content="https://visualtruthmedia.com/aliandsumaya/og-share.jpg">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,500..700,0..100&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#FAF6EE;--paper2:#F2ECDF;--ink:#0F172A;--ink2:#334155;--ink3:#64748B;--blue:#2563EB;--sun:#FFD235;--rule:rgba(15,23,42,.12);--night:#0B1033;--cream:#FAF5EB;--nink2:#C9CDE6;--amber:#F6C453;--emerald:#0F766E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,system-ui,sans-serif;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+.draft{background:var(--sun);color:var(--ink);font-size:13px;font-weight:600;text-align:center;padding:8px 16px}
+header{padding:56px 0 40px;border-bottom:1px solid var(--rule)}
+.kicker{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 16px}
+h1{font-weight:800;font-size:clamp(36px,7vw,72px);line-height:1.02;letter-spacing:-.035em;margin:0}
+h1 span{display:block}h1 span+span{color:var(--blue)}
+.lede{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);max-width:46ch;margin:20px 0 0}
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:720px){section{padding:80px 0}}
+h2{font-weight:800;font-size:clamp(26px,4.4vw,44px);line-height:1.08;letter-spacing:-.028em;margin:0 0 20px}
+h2 span{display:block}h2 span+span{color:var(--blue)}
+h3{font-weight:700;font-size:18px;margin:0 0 10px;color:var(--ink)}
+p{margin:0 0 14px;color:var(--ink2);font-size:16px;max-width:66ch}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+li{position:relative;padding-left:20px;color:var(--ink2);font-size:16px}
+li::before{content:"";position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:var(--ink)}
+.num{font-family:Fraunces,serif;font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 144;color:var(--blue)}
+.gap{display:grid;gap:24px;margin-top:28px}
+@media(min-width:760px){.gap{grid-template-columns:repeat(2,1fr)}}
+.gap div{border-top:3px solid var(--ink);padding-top:14px}
+.gap b{display:block;font-family:Fraunces,serif;font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:40px;line-height:1;margin-bottom:8px}
+.gap p{font-size:15px;margin:0}
+.phase{display:grid;gap:20px;padding:36px 0;border-top:1px solid var(--rule)}
+.phase:first-of-type{border-top:0;padding-top:8px}
+@media(min-width:860px){.phase{grid-template-columns:180px 1fr;gap:40px}}
+.ph-head .num{font-size:48px;line-height:1;display:block}
+.ph-head .t{font-weight:800;font-size:22px;display:block;margin-top:6px}
+.ph-head .when{font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);display:block;margin-top:6px}
+.ph-body{display:grid;gap:22px}
+@media(min-width:860px){.ph-body{grid-template-columns:1fr 1fr}}
+.ph-body .do{grid-column:1/-1}
+.phase>*,.ph-body>*,.gap>*,.two>*,.opts>*{min-width:0}
+li,p{overflow-wrap:anywhere}
+.label{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--rule)}
+.effect{background:#fff;border-radius:10px;padding:18px 20px;border:1px solid var(--rule)}
+.why{background:var(--paper2);border-radius:10px;padding:18px 20px}
+.effect p,.why p{margin:0;font-size:15.5px}
+.night{background:var(--night);color:var(--cream);border:0}
+.night h2{color:var(--cream)}.night h2 span+span{color:var(--amber)}
+.night p,.night li{color:var(--nink2)}
+.night li::before{background:var(--amber)}
+.night .reasons{display:grid;gap:28px;margin-top:28px}
+@media(min-width:760px){.night .reasons{grid-template-columns:1fr 1fr}}
+.night h3{color:var(--cream)}
+.two{display:grid;gap:32px;margin-top:24px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.opts{display:grid;gap:16px;margin-top:24px}
+@media(min-width:860px){.opts{grid-template-columns:repeat(3,1fr)}}
+.opt{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:22px}
+.opt.main{border:2px solid var(--blue)}
+.opt .n{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3)}
+.opt h3{font-size:20px;margin:6px 0 4px}
+.opt .price{font-family:Fraunces,serif;font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:30px;margin:8px 0 12px}
+.opt .price small{font-family:Inter,sans-serif;font-size:14px;font-weight:500;color:var(--ink3)}
+.opt li{font-size:15px}
+.small{font-size:14px;color:var(--ink3)}
+footer{padding:40px 0 64px}
+footer p{font-size:14px;color:var(--ink3)}
+
+.pillars{display:grid;gap:14px;margin-top:20px}
+@media(min-width:760px){.pillars{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.pillars{grid-template-columns:repeat(5,1fr)}}
+.pillars div{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:16px;min-width:0}
+.pillars h3{font-size:17px;margin:0 0 6px}.pillars p{font-size:15px;margin:0}.pillars b{color:var(--blue)}
+.hl{background:var(--sun);padding:0 4px;border-radius:3px;color:var(--ink)}
+.price-row{display:grid;gap:20px;margin-top:20px}
+@media(min-width:760px){.price-row{grid-template-columns:1fr 1fr}}
+.price-row span{display:block;font-family:Fraunces,serif;font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 144;font-size:44px;line-height:1}
+.price-row .was{text-decoration:line-through;text-decoration-thickness:3px;color:var(--nink2);opacity:.7}
+.price-row .now{color:var(--amber)}
+.price-row small{display:block;margin-top:8px;color:var(--nink2);font-size:15px}
+</style>
+
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="kicker">Visual Truth Media · Proposal · December 2026</p>
+    <h1><span>Ali and Sumaya</span><span>Test first, then spend</span></h1>
+    <p class="lede">A four-week sprint to find out what works for Ali and Sumaya before any more money goes into ads, so that by Ramadan you know what’s worth putting money behind.</p>
+  </div>
+</header>
+
+<section id="situation" data-track>
+  <div class="wrap">
+    <h2><span>Where things are.</span><span>A strong brand, ready for its next chapter.</span></h2>
+    <div class="gap">
+      <div><b>2012</b><p>Over a decade of Islamic animation for children, with a name families already know.</p></div>
+      <div><b>Ramadan</b><p>Starts around 8 Feb. The weeks before it are when an audience is built.</p></div>
+    </div>
+    <p style="margin-top:28px">Over the years you’ve built a lot: apps, games, a video library, channels and an audience. The aim is to bring all of it together into one system, so more families find Ali and Sumaya and more of them join the School. You keep creating. I make sure it reaches the right people.</p>
+  </div>
+</section>
+
+<section id="sprint" data-track>
+  <div class="wrap">
+    <h2><span>The sprint.</span><span>Four weeks, plus two to confirm.</span></h2>
+
+    <div class="phase">
+      <div class="ph-head"><span class="num">01</span><span class="t">Foundations</span><span class="when">Week 1</span></div>
+      <div class="ph-body">
+        <div class="do"><p class="label">What I do</p><ul>
+          <li>Pin down the target audience: which parents, what they want for their children, what makes them sign up.</li>
+          <li>Build the content pillars around that audience.</li>
+          <li>Make every profile feel like one brand across Facebook, Instagram, YouTube and TikTok, with App Store screenshots to match.</li>
+          
+          <li>Map everything you’ve already built (apps, videos, channels) and connect it, so it all leads parents to the School.</li>
+        </ul></div>
+        <div class="effect"><p class="label">The effect</p><p>When content starts going out, everyone who sees it lands somewhere that makes sense and moves them towards the free lessons.</p></div>
+        <div class="why"><p class="label">Why first</p><p>Content performs better when every profile and link points the same way. Getting that right first means nothing is wasted.</p></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-head"><span class="num">02-04</span><span class="t">Live testing</span><span class="when">Weeks 2 to 4</span></div>
+      <div class="ph-body">
+        <div class="do"><p class="label">What I do</p><ul>
+          <li>Content made around your animations and lessons, posted to Facebook and Instagram, and reposted to YouTube Shorts and TikTok.</li>
+          <li>Different themes and formats tested to find what your audience responds to, refined each week.</li>
+          <li>Replies to comments on the posts, so the pages feel alive.</li>
+          <li>You tell me what you’re animating. I build the content around it.</li>
+        </ul></div>
+        <div class="effect"><p class="label">The effect</p><p>A steady, recognisable presence again, and the first real data from your own audience.</p></div>
+        <div class="why"><p class="label">Why test</p><p>Money should only go behind content that has already worked without it. Organic is where that gets found out, cheaply.</p></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-head"><span class="num">04</span><span class="t">Early read</span><span class="when">End of week 4</span></div>
+      <div class="ph-body">
+        <div class="do"><p class="label">What I do</p><ul>
+          <li>Go through the numbers with you.</li>
+          <li>What’s showing promise, and what to drop.</li>
+          <li>A review call: what the early signs show, and whether to carry on into weeks 5 and 6.</li>
+        </ul></div>
+        <div class="effect"><p class="label">The effect</p><p>An early read on what’s working. Four weeks is enough to see direction, not enough to call anything proven, so this is a checkpoint, not a verdict.</p></div>
+        
+      </div>
+    </div>
+  <div class="phase">
+      <div class="ph-head"><span class="num">05-06</span><span class="t">Confirm</span><span class="when">Weeks 5 and 6 · optional</span></div>
+      <div class="ph-body">
+        <div class="do"><p class="label">What I do</p><ul>
+          <li>More of what showed promise, less of what didn’t.</li>
+          <li>Confirm which pillars hold up over time, not just for a week.</li>
+          <li>A final review: the January to Ramadan plan, including whether and where ad money is worth it.</li>
+        </ul></div>
+        <div class="effect"><p class="label">The effect</p><p>Content themes backed by your own numbers, ready to put money behind in the weeks before Ramadan.</p></div>
+        <div class="why"><p class="label">Why six weeks</p><p>Three weeks of posting shows direction. Five confirms it. Six weeks also ends in mid-January, leaving time to scale before Ramadan starts.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="pillars" data-track>
+  <div class="wrap">
+    <h2><span>The pillars.</span><span>What the content needs to do.</span></h2>
+    <p>Finalised with you in week 1, once the audience is clear.</p>
+    <div class="pillars">
+      <div><h3>Heritage</h3><p><b>Trust.</b></p></div>
+      <div><h3>Kids taking part</h3><p><b>Reach and comments.</b></p></div>
+      <div><h3>Community</h3><p><b>Belonging.</b></p></div>
+      <div><h3>For parents</h3><p><b>Saves and shares.</b></p></div>
+      <div><h3>Inside the School</h3><p><b>Sign-ups.</b></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="included" data-track>
+  <div class="wrap">
+    <h2><span>What you get.</span><span>In the first four weeks.</span></h2>
+    <ul style="margin-top:20px">
+        <li>Target audience and content pillars</li>
+        <li>Profile setup across Facebook, Instagram, YouTube and TikTok</li>
+        <li>First App Store screenshots</li>
+        <li>Connecting your existing apps and content to the School</li>
+        <li>3 to 5 test pieces a week in weeks 2 to 4 (at least 12 in total, across 3 to 4 themes) for Facebook and Instagram, reposted to Shorts and TikTok</li>
+        <li>Replies to comments on the posts</li>
+        <li>A short weekly update and the week 4 review call</li>
+        <li>Everything made in the sprint is yours to keep, whatever you decide after</li>
+    </ul>
+    <p class="small" style="margin-top:20px">Weeks 5 and 6 continue the same work. Ad spend is separate, and ads are planned together once the content has shown it works.</p>
+  </div>
+</section>
+
+<section id="targets" data-track>
+  <div class="wrap">
+    <h2><span>Targets.</span><span>What gets delivered, and what we measure.</span></h2>
+    <p>There’s no recent baseline yet, so promising follower or subscriber numbers now would be guessing. Instead: what I deliver, and the signals that show what’s working.</p>
+    <div class="two">
+      <div><p class="label">Delivered</p><ul>
+        <li><b>End of week 1:</b> every profile set up as one brand, linking to the School</li>
+        <li><b>End of week 1:</b> new App Store screenshots and the content pillars</li>
+        <li><b>Weeks 2 to 4:</b> 3 to 5 test pieces a week across Facebook and Instagram</li>
+        <li><b>Every week:</b> a short update on what’s working</li>
+        <li><b>End of week 4:</b> early read and review call</li><li><b>Week 6</b> (if continued): final review and the January to Ramadan plan</li>
+      </ul></div>
+      <div><p class="label">Measured (from a week 1 baseline)</p><ul>
+        <li>Watch time and how many keep watching past the first seconds</li>
+        <li>Saves, shares and comments</li>
+        <li>Clicks through to the School</li>
+        <li>Free-lesson sign-ups</li>
+        <li><b>The aim by week 6:</b> 2 to 3 themes clearly outperforming the rest, ready to put money behind for Ramadan</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="investment" class="night" data-track>
+  <div class="wrap">
+    <h2><span>The investment.</span><span>One fixed price, no lock-in.</span></h2>
+    <div class="price-row">
+      <div><span class="now">£900</span><small>Fixed, for the 4-week sprint</small></div>
+      <div><span class="now" style="color:var(--cream)">£450 + £450</span><small>£450 to start. £450 once the week 1 setup is live.</small></div>
+    </div>
+    <p style="margin-top:24px">Priced as an introductory test sprint, below my standard ongoing rate, so you can see the approach working before committing to anything bigger.</p>
+    <ul style="margin:8px 0 18px">
+      <li>No ad spend needed during the sprint</li>
+      <li>No auto-renewal. You only commit to four weeks</li>
+      <li>Optional weeks 5 and 6: £225 a week, only if we both decide to continue</li>
+      <li>Everything made is yours to keep</li>
+    </ul>
+    <p>If the sprint finds clear winners, we can look at a lighter ongoing arrangement, possibly with a performance share, so our incentives stay aligned.</p>
+  </div>
+</section>
+
+<section id="why-me" data-track>
+  <div class="wrap">
+    <h2><span>Why me.</span></h2>
+    <div class="two">
+      <div><h3>Done it in this space</h3><p>Three years as creative marketing lead for Kalaam, a Qur’anic Arabic app, while it grew past 800,000 users.</p></div>
+      <div><h3>Your look stays yours</h3><p>You keep creating. I bring the strategy, the structure and everything around it, so you can focus.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap"><p>Ishaaq Mehar · Visual Truth Media · visualtruthmedia.com</p></div>
+</footer>
+<script src="/vtm-track.js" data-slug="aliandsumaya-plan" data-sections="1" defer></script>
+</body>
+</html>
