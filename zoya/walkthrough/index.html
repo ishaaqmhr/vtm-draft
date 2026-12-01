@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Zoya: visual walkthrough</title>
+<meta name="description" content="What we noticed on the App Store, the socials and the Meta Ad Library, and what each one is costing Zoya right now. Public pages only, captured 1 December 2026.">
+<meta property="og:title" content="Zoya: visual walkthrough">
+<meta property="og:description" content="What we noticed on the App Store, the socials and the Meta Ad Library, and what each one is costing Zoya right now. Public pages only, captured 1 December 2026.">
+<meta name="theme-color" content="#F4F8F5">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F8F5; --paper2:#E6EFEA; --ink:#10302B; --ink2:#35514B; --ink3:#566B66;
+  --teal:#1F8A66; --gold:#8FE8B5; --rule:rgba(32,46,43,.12);
+  --night:#0F2F2A; --night2:#173F38; --cream:#F4F8F5; --nink2:#CFE3DB; --nink3:#9FBDB3; --mint:#7EE2A8; --nrule:rgba(255,250,242,.16);
+  --display:"Inter",Georgia,serif; --body:"Inter",ui-sans-serif,system-ui,-apple-system,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1); --g:16px; --bar:56px;
+}
+@media(min-width:720px){:root{--g:32px}}
+@media(min-width:1100px){:root{--g:48px}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+ol,ul{list-style:none}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.night :focus-visible,.bar.is-night :focus-visible{outline-color:var(--gold)}
+.page{position:relative;overflow-x:clip}
+.bar{position:sticky;top:0;z-index:20;height:var(--bar);background:color-mix(in srgb,var(--paper) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule);color:var(--ink);transition:background-color .6s var(--ease),color .6s var(--ease),border-color .6s var(--ease)}
+.bar.is-night{background:color-mix(in srgb,var(--night) 94%,transparent);color:var(--cream);border-color:var(--nrule)}
+.bar-in{max-width:1240px;margin:0 auto;padding:0 var(--g);height:100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;min-width:0;flex:0 0 auto}
+.brand .dot{width:12px;height:12px;border-radius:3px;background:var(--teal);flex:none;transition:background-color .6s var(--ease)}
+.bar.is-night .brand .dot{background:var(--mint)}
+.brand b{font-weight:700;font-size:15px;white-space:nowrap}
+.brand i{font-style:normal;font-weight:500;font-size:15px;color:var(--ink3);padding-left:10px;border-left:1px solid currentColor;margin-left:2px;display:none}
+.bar.is-night .brand i{color:var(--nink3)}
+@media(min-width:560px){.brand i{display:inline}}
+.nav{display:none}
+.nav a{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:44px;font-weight:600;font-size:14px;color:var(--ink2);text-decoration:none;position:relative;font-variant-numeric:tabular-nums}
+.bar.is-night .nav a{color:var(--nink2)}
+.nav a::after{content:"";position:absolute;left:10px;right:10px;bottom:11px;height:7px;background:var(--gold);opacity:0;z-index:-1}
+.nav a[aria-current="true"]{color:var(--ink)}
+.bar.is-night .nav a[aria-current="true"]{color:var(--cream)}
+.nav a[aria-current="true"]::after{opacity:.85}
+.curr{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-align:right}
+@media(min-width:760px){.nav{display:flex}.curr{display:none}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--g)}
+.sec{display:flex;flex-direction:column}
+.margin{display:contents}
+.m-info{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:18px}
+.m-num{font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--teal);font-variant-numeric:lining-nums}
+.m-name{font-weight:700;font-size:15px}
+.m-date{font-weight:400;font-size:13px;color:var(--ink3);flex-basis:100%}
+.m-src{order:3;margin-top:40px;font-size:13px;color:var(--ink2);font-weight:500}
+.m-src span{color:var(--ink3);margin-right:6px}
+.m-src ul{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:2px}
+.m-src a{text-decoration:underline;text-underline-offset:2px;display:inline-block;padding:6px 0}
+.main{min-width:0}
+@media(min-width:1000px){
+  .sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:0 48px;align-items:start}
+  .margin{display:block;position:sticky;top:84px}
+  .m-info{display:block;margin-bottom:0}
+  .m-num{display:block;font-size:46px;margin-bottom:10px}
+  .m-name{display:block}
+  .m-date{display:block;margin-top:4px}
+  .m-src{margin-top:18px}
+  .m-src ul{display:block}
+  .m-src li{margin-top:2px}
+  .m-src a{padding:3px 0}
+}
+section{scroll-margin-top:var(--bar)}
+.pad{padding-top:72px;padding-bottom:72px}
+@media(min-width:1000px){.pad{padding-top:112px;padding-bottom:112px}}
+.day section+section{border-top:1px solid var(--rule)}
+.hero{padding:64px 0 72px;scroll-margin-top:var(--bar)}
+@media(min-width:1000px){.hero{padding:100px 0 92px}}
+h1,h2{font-family:var(--display);font-weight:600;display:flex;flex-direction:column}
+h1{font-size:clamp(42px,7.4vw,86px);line-height:1.02;letter-spacing:-.02em;max-width:22ch}
+h2{font-size:clamp(30px,4.6vw,50px);line-height:1.08;letter-spacing:-.015em;max-width:24ch;margin-bottom:44px}
+.l1{color:var(--ink)}.l2{color:var(--teal)}
+.night .l1{color:var(--cream)}.night .l2{color:var(--mint)}
+h3{font-weight:700;font-size:17px;line-height:1.3}
+.sub{margin-top:72px}
+.sub>h3.t{font-size:22px;margin-bottom:28px;max-width:34ch}
+.lede{font-size:20px;line-height:1.5;color:var(--ink2);max-width:48ch;margin-top:28px}
+mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,var(--gold) 60%,transparent) 58%,color-mix(in srgb,var(--gold) 60%,transparent) 92%,transparent 92%) no-repeat;background-size:100% 100%;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js mark{background-size:0% 100%;transition:background-size .7s var(--ease) .25s}
+.js .seen mark{background-size:100% 100%}
+.night mark{background:linear-gradient(transparent 80%,var(--gold) 80%,var(--gold) 93%,transparent 93%) no-repeat;background-size:100% 100%;color:var(--cream);padding-bottom:2px}
+.js .night mark{background-size:0% 100%}
+.js .night .seen mark{background-size:100% 100%}
+.toc{margin-top:56px;border-top:1px solid var(--rule)}
+@media(min-width:760px){.toc{columns:2;column-gap:48px}}
+.toc li{break-inside:avoid;border-bottom:1px solid var(--rule)}
+.toc a{display:flex;align-items:baseline;gap:16px;padding:14px 0;text-decoration:none;min-height:56px}
+.tn{font-family:var(--display);font-weight:600;font-size:22px;color:var(--teal);font-variant-numeric:lining-nums tabular-nums;min-width:30px}
+.tt{font-weight:600;font-size:18px;color:var(--ink)}
+.big{font-family:var(--display);font-weight:600;font-size:clamp(56px,10vw,112px);line-height:.92;letter-spacing:-.02em;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.night .big{color:var(--cream)}
+.blabel{font-weight:500;font-size:15px;color:var(--ink2);max-width:30ch;margin-top:12px;line-height:1.45}
+.night .blabel{color:var(--nink2)}
+.fig{position:relative;margin:0}
+.bf{border:1px solid var(--rule);border-radius:8px;background:#fff}
+.bf .u2{height:30px;background:var(--paper2);display:flex;align-items:center;padding:0 12px;font-weight:500;font-size:12px;color:var(--ink3);border-bottom:1px solid var(--rule);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:8px 8px 0 0}
+.iw{position:relative;display:block}
+.iw img{width:100%;height:auto;border-radius:0 0 7px 7px}
+.zoom{display:block;text-decoration:none;cursor:zoom-in}
+.cap{font-size:13px;color:var(--ink3);margin-top:10px;line-height:1.45}
+.night .cap{color:var(--nink3)}
+.mk{position:absolute;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;font:700 12px/26px var(--body);text-align:center;transform:translate(-50%,-50%);font-variant-numeric:tabular-nums;z-index:2;box-shadow:0 0 0 2px #fff}
+.notes{display:grid;gap:12px}
+.notes li{display:grid;grid-template-columns:18px 1fr;gap:10px;font-size:16px;color:var(--ink2);line-height:1.5}
+.notes b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.notes.two{gap:12px 40px;margin-top:28px}
+@media(min-width:760px){.notes.two{grid-template-columns:1fr 1fr}}
+.duo{display:grid;gap:28px}
+@media(min-width:1000px){.duo{grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:40px;align-items:start}}
+.duo .fig{max-width:620px}
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*var(--g));padding:12px var(--g) 8px;scroll-padding:0 var(--g);-webkit-overflow-scrolling:touch;--gh:300px}
+@media(min-width:1000px){.gal{--gh:320px;margin:0;padding-left:0;padding-right:0;scroll-padding:0;overflow:visible}}
+.gal figure{flex:none;scroll-snap-align:start;margin:0}
+.gal img{height:var(--gh);width:auto;border-radius:14px;border:1px solid var(--rule)}
+.gal figure.hi img{box-shadow:0 0 0 3px var(--teal)}
+.gal figcaption{font-weight:600;font-size:13px;color:var(--ink2);margin-top:10px;max-width:calc(var(--gh)*.48);line-height:1.35}
+.gal figcaption span{display:block;font-weight:400;color:var(--ink3)}
+.hint{font-size:13px;color:var(--ink3);margin-top:4px}
+@media(min-width:1000px){.hint{display:none}}
+.night{background:var(--night);color:var(--cream);position:relative}
+.night .m-num{color:var(--mint)}
+.night .m-date{color:var(--nink3)}
+.night .m-src{color:var(--nink2)}
+.night .m-src span{color:var(--nink3)}
+.count{margin-bottom:56px}
+.tl{display:grid;gap:0;margin-top:8px}
+.tl li{position:relative;padding:0 0 32px 32px;font-weight:500;font-size:15px;color:var(--nink2);line-height:1.4}
+.tl li::before{content:"";position:absolute;left:4px;top:12px;bottom:-4px;width:1px;background:var(--nrule)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;border:1px solid var(--cream);background:var(--night)}
+.tl li.on{color:var(--cream)}
+.tl li.on::after{background:var(--gold);border-color:var(--gold);width:11px;height:11px;left:-1px;top:4px}
+.tl li.rng::before{width:4px;left:2px;background:var(--gold)}
+@media(min-width:760px){
+  .tl{grid-template-columns:repeat(4,1fr)}
+  .tl li{padding:28px 16px 0 0}
+  .tl li::before{left:0;right:0;top:5px;bottom:auto;width:auto;height:1px;background:var(--nrule)}
+  .tl li.rng::before{width:auto;height:4px;left:0;top:3px}
+  .tl li::after{left:0;top:1px}
+  .tl li.on::after{left:-1px;top:0}
+}
+.duo>*,.main>*{min-width:0}
+footer{border-top:1px solid var(--rule);padding:40px 0 56px;font-size:13px;color:var(--ink3);line-height:1.6}
+footer p{max-width:70ch}
+footer p+p{margin-top:6px}
+footer .by{font-size:15px;color:var(--ink);font-weight:600}
+footer .by a{text-decoration:underline;text-underline-offset:2px}
+.js [data-reveal]{opacity:0;transform:translateY(10px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:calc(var(--i,0)*40ms)}
+.js [data-reveal].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js [data-reveal]{opacity:1;transform:none}
+  .js mark,.js .night mark{background-size:100% 100%}
+}
+.cost{margin-top:28px;border-left:3px solid var(--teal);padding:4px 0 4px 18px;max-width:62ch}
+.cost span{display:block;font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+.cost p{font-size:18px;line-height:1.5;color:var(--ink);font-weight:500}
+.night .cost{border-color:var(--gold)}
+.night .cost span{color:var(--gold)}
+.night .cost p{color:var(--cream)}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="Zoya walkthrough, back to the top">
+      <span class="dot" aria-hidden="true"></span>
+      <b>Zoya</b><i>Walkthrough</i>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#s1">01</a><a href="#s2">02</a><a href="#s3">03</a>
+    </nav>
+    <span class="curr" id="curr" aria-hidden="true"></span>
+  </div>
+</header>
+<main class="day" id="top">
+<header class="hero" id="hero">
+  <div class="wrap">
+    <h1 data-reveal><span class="l1">Zoya</span><span class="l2">Visual walkthrough</span></h1>
+    <p class="lede" data-reveal>What we noticed on the App Store, the socials and the Meta Ad Library, and what each one is costing Zoya right now. Public pages only, captured 1 December 2026.</p>
+    <ol class="toc" data-reveal>
+      <li><a href="#s1"><span class="tn">01</span><span class="tt">The store sells a screener</span></a></li>
+      <li><a href="#s2"><span class="tn">02</span><span class="tt">Launch bursts, no pillars</span></a></li>
+      <li><a href="#s3"><span class="tn">03</span><span class="tt">Why now</span></a></li>
+    </ol>
+  </div>
+</header>
+<!-- 01 -->
+<section id="s1" data-name="The store sells a screener" data-n="01">
+  <div class="wrap pad">
+    <div class="sec">
+      <aside class="margin">
+        <div class="m-info"><span class="m-num">01</span><span class="m-name">The store sells a screener</span><span class="m-date">Captured 1 Dec 2026</span></div>
+        <div class="m-src"><span>Sources</span><ul>
+          <li><a href="https://zoya.finance" target="_blank" rel="noopener">zoya.finance</a></li>
+          <li><a href="https://apps.apple.com/gb/app/zoya-halal-investing-app/id1447547610" target="_blank" rel="noopener">App Store (UK)</a></li>
+        </ul></div>
+      </aside>
+      <div class="main">
+
+        <h2 data-reveal><span class="l1">The product looks the part.</span><span class="l2">The App Store only shows the screener.</span></h2>
+        <figure class="fig" data-reveal>
+          <div class="bf"><div class="u2">zoya.finance</div>
+            <a class="zoom iw" href="assets/site.png" target="_blank" rel="noopener" aria-label="Open full screenshot">
+              <img src="assets/site.png" width="1320" height="825" alt="Zoya homepage with the #1 Halal Investing App badge and the Zoya Crosses $1 Billion in Connected Assets banner">
+              <span class="mk" style="left:17%;top:5%">1</span>
+              <span class="mk" style="left:15%;top:40%">2</span>
+              <span class="mk" style="left:71%;top:13%">3</span>
+            </a>
+          </div>
+          <figcaption class="cap">zoya.finance, desktop, 1 Dec 2026</figcaption>
+        </figure>
+        <ol class="notes two" data-reveal>
+          <li><b>1</b><span><mark>$1 billion in connected assets</mark> is real proof, and it sits in a banner.</span></li>
+          <li><b>2</b><span>A <mark>#1 Halal Investing App</mark> badge. Clean design, clear promise.</span></li>
+          <li><b>3</b><span>Community is a menu link, not part of the story people see first.</span></li>
+        </ol>
+        <div class="cost" data-reveal><span>What it's costing you</span><p>The proof and the design are strong. What is missing is the reason to invest through Zoya and not just check a stock on it.</p></div>
+        <div class="sub">
+          <h3 class="t" data-reveal>If they open the App Store listing</h3>
+          <div class="gal" data-reveal>
+            <figure class="hi"><img src="assets/store-01.png" width="600" height="1299" loading="lazy" decoding="async" alt="App Store screenshot 1: trusted by 100,000+ investors, build your own halal portfolio"><figcaption>Trusted by 100,000+<span>Portfolio promise</span></figcaption></figure>
+            <figure><img src="assets/store-02.png" width="600" height="1299" loading="lazy" decoding="async" alt="App Store screenshot 2: shariah compliance report"><figcaption>Compliance report<span>Screening</span></figcaption></figure>
+            <figure><img src="assets/store-03.png" width="600" height="1299" loading="lazy" decoding="async" alt="App Store screenshot 3: revenue breakdown"><figcaption>Revenue breakdown<span>Screening</span></figcaption></figure>
+            <figure><img src="assets/store-04.png" width="600" height="1299" loading="lazy" decoding="async" alt="App Store screenshot 4: underlying holdings of ETFs and funds"><figcaption>Funds<span>Screening</span></figcaption></figure>
+            <figure><img src="assets/store-05.png" width="600" height="1299" loading="lazy" decoding="async" alt="App Store screenshot 5: watchlist and compliance alerts"><figcaption>Smart alerts<span>Watchlist</span></figcaption></figure>
+          </div>
+          <p class="hint">Swipe for more</p>
+        <div class="cost" data-reveal><span>What it's costing you</span><p>Only the first screen mentions building a portfolio. The other four are compliance research and alerts, and the data on them is from 2021. Investing through Zoya, zakah and the community are not shown once, so the store page teaches people that Zoya is where you check a stock, then buy somewhere else.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- 02 -->
+<section id="s2" data-name="Launch bursts, no pillars" data-n="02">
+  <div class="wrap pad">
+    <div class="sec">
+      <aside class="margin">
+        <div class="m-info"><span class="m-num">02</span><span class="m-name">Launch bursts, no pillars</span><span class="m-date">Captured 1 Dec 2026</span></div>
+        <div class="m-src"><span>Sources</span><ul>
+          <li><a href="https://www.instagram.com/zoya.finance/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@zoyafinance" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@zoyafinance" target="_blank" rel="noopener">YouTube</a></li>
+          <li><a href="https://x.com/zoyafinance" target="_blank" rel="noopener">X</a></li>
+        </ul></div>
+      </aside>
+      <div class="main">
+
+        <h2 data-reveal><span class="l1">The launch posts are clean.</span><span class="l2">Between launches, every channel goes quiet.</span></h2>
+        <ol class="tl" data-reveal>
+          <li class="rng">YouTube · last upload 20 Nov 2025</li>
+          <li>TikTok · 17 videos in total, quiet since 2024</li>
+          <li class="on">Instagram · 1 May interview, then two launch animations on 7 and 13 Nov</li>
+          <li>X · mostly text and image posts, around 1k views on some</li>
+        </ol>
+        <div class="cost" data-reveal><span>What it's costing you</span><p>A polished product goes quiet in the weeks before Ramadan, when Muslims review their zakah and halal finances. Nothing builds the trust that moves someone from checking a stock to investing through the app, and the one format that does it, a face and a voice on video, is missing.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Night -->
+<div class="night" id="night">
+<section id="s3" data-name="Why now" data-n="03">
+  <div class="wrap pad">
+    <div class="sec">
+      <aside class="margin">
+        <div class="m-info"><span class="m-num">03</span><span class="m-name">Why now</span><span class="m-date">Key seasonal window</span></div>
+        <div class="m-src"><span>Sources</span><ul>
+          <li><a href="https://www.facebook.com/ads/library/?active_status=all&amp;ad_type=all&amp;country=ALL&amp;view_all_page_id=889392824430085" target="_blank" rel="noopener">Meta Ad Library</a></li>
+        </ul></div>
+      </aside>
+      <div class="main">
+        <div class="count" id="countBlock" data-target="2027-02-08" data-reveal>
+          <div class="big" id="days">69</div>
+          <p class="blabel" style="max-width:34ch">days until Ramadan 2027 (expected start)</p>
+        </div>
+        <h2 data-reveal><span class="l1">Zero ads have ever run.</span><span class="l2">Ramadan is about ten weeks out.</span></h2>
+        <ol class="tl" data-reveal>
+          <li class="on">Now · one content pillar per platform</li>
+          <li>Dec to Jan · see what lands organically</li>
+          <li class="rng">~8 Feb · Ramadan starts</li>
+          <li>Ramadan · put spend behind the proven winners</li>
+        </ol>
+        <div class="cost" data-reveal><span>What it's costing you</span><p>Meta Ad Library shows 0 ads ever on the Zoya Finance page, so there is no paid data yet. Without proven content first, Zoya either misses Ramadan or spends it spraying and praying.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+</div>
+</main>
+<footer>
+  <div class="wrap">
+    <p class="by">Put together by Ishaaq Mehar · <a href="https://visualtruthmedia.com" target="_blank" rel="noopener">Visual Truth Media</a></p>
+    <p>Public pages only, captured 1 December 2026. Ramadan date is the expected start and moves with the moon sighting.</p>
+  </div>
+</footer>
+</div>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.getElementById('bar');
+  var night = document.getElementById('night');
+  var curr = document.getElementById('curr');
+  var navLinks = document.querySelectorAll('.nav a');
+  var secs = Array.prototype.slice.call(document.querySelectorAll('section[id^="s"]'));
+  var stops = [document.getElementById('hero')].concat(secs);
+  var cb = document.getElementById('countBlock');
+  var daysEl = document.getElementById('days');
+  if (cb && daysEl && cb.dataset.target) {
+    var p = cb.dataset.target.split('-').map(Number);
+    var now = new Date();
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var d = Math.round((new Date(p[0], p[1]-1, p[2]) - today) / 864e5);
+    if (d > 0) daysEl.textContent = d;
+    else cb.style.display = 'none';
+  }
+  document.querySelectorAll('.main, .hero .wrap').forEach(function(p){
+    var i = 0;
+    Array.prototype.forEach.call(p.children, function(c){
+      if (c.hasAttribute('data-reveal')) { c.style.setProperty('--i', Math.min(i, 6)); i++; }
+    });
+  });
+  var els = document.querySelectorAll('[data-reveal]');
+  if ('IntersectionObserver' in window && !reduce) {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold: 0.12});
+    els.forEach(function(el){ io.observe(el); });
+    var sio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('seen'); sio.unobserve(e.target); } });
+    }, {threshold: 0.1});
+    secs.forEach(function(s){ sio.observe(s); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+    secs.forEach(function(s){ s.classList.add('seen'); });
+  }
+  var ticking = false;
+  function update(){
+    ticking = false;
+    var r = night.getBoundingClientRect();
+    bar.classList.toggle('is-night', r.top < 56 && r.bottom > 0);
+    var cur = -1;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top <= 120) cur = i; }
+    navLinks.forEach(function(a, i){ if (i === cur) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); });
+    if (cur >= 0) { var s = secs[cur]; curr.innerHTML = '<b>' + s.getAttribute('data-n') + '</b> ' + s.getAttribute('data-name'); }
+    else curr.textContent = '';
+  }
+  window.addEventListener('scroll', function(){ if (!ticking) { ticking = true; requestAnimationFrame(update); } }, {passive:true});
+  window.addEventListener('resize', update);
+  update();
+  function go(el){ el.scrollIntoView({behavior: reduce ? 'auto' : 'smooth', block: 'start'}); }
+  document.addEventListener('keydown', function(e){
+    if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+    var tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (e.target && e.target.isContentEditable)) return;
+    if (/^[1-3]$/.test(e.key)) { e.preventDefault(); go(secs[+e.key - 1]); return; }
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      var idx = 0;
+      for (var i = 0; i < stops.length; i++) { if (stops[i].getBoundingClientRect().top <= 120) idx = i; }
+      var next = e.key === 'ArrowRight' ? Math.min(idx + 1, stops.length - 1) : Math.max(idx - 1, 0);
+      e.preventDefault(); go(stops[next]);
+    }
+  });
+})();
+</script>
+<script src="/vtm-track.js" data-slug="zoya-walkthrough" defer></script>
+</body>
+</html>
