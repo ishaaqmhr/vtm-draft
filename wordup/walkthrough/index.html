@@ -139,17 +139,22 @@ mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,
 .night .m-src span{color:var(--nink3)}
 .count{margin-bottom:56px}
 .tl{display:grid;gap:0;margin-top:8px}
-.tl li{position:relative;padding:0 0 32px 32px;font-weight:500;font-size:15px;color:var(--nink2);line-height:1.4}
-.tl li::before{content:"";position:absolute;left:4px;top:12px;bottom:-4px;width:1px;background:var(--nrule)}
+.tl li{position:relative;padding:0 0 32px 32px;font-weight:500;font-size:15px;color:var(--ink2);line-height:1.4}
+.night .tl li{color:var(--nink2)}
+.tl li::before{content:"";position:absolute;left:4px;top:12px;bottom:-4px;width:1px;background:var(--rule)}
+.night .tl li::before{background:var(--nrule)}
 .tl li:last-child::before{display:none}
-.tl li::after{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;border:1px solid var(--cream);background:var(--night)}
-.tl li.on{color:var(--cream)}
+.tl li::after{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;border:1px solid var(--ink3);background:var(--paper)}
+.night .tl li::after{border-color:var(--cream);background:var(--night)}
+.tl li.on{color:var(--ink)}
+.night .tl li.on{color:var(--cream)}
 .tl li.on::after{background:var(--gold);border-color:var(--gold);width:11px;height:11px;left:-1px;top:4px}
 .tl li.rng::before{width:4px;left:2px;background:var(--gold)}
 @media(min-width:760px){
   .tl{grid-template-columns:repeat(4,1fr)}
   .tl li{padding:28px 16px 0 0}
-  .tl li::before{left:0;right:0;top:5px;bottom:auto;width:auto;height:1px;background:var(--nrule)}
+  .tl li::before{left:0;right:0;top:5px;bottom:auto;width:auto;height:1px;background:var(--rule)}
+  .night .tl li::before{background:var(--nrule)}
   .tl li.rng::before{width:auto;height:4px;left:0;top:3px}
   .tl li::after{left:0;top:1px}
   .tl li.on::after{left:-1px;top:0}
@@ -174,6 +179,11 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
 .night .cost{border-color:var(--gold)}
 .night .cost span{color:var(--gold)}
 .night .cost p{color:var(--cream)}
+.night .notes li{color:var(--nink2)}
+.night .notes b{color:var(--cream)}
+.night .gal figcaption{color:var(--cream)}
+.night .gal figcaption span{color:var(--nink2)}
+.night .sub .t,.night h3.t{color:var(--cream)}
 </style>
 </head>
 <body>
@@ -218,12 +228,12 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
         <h2 data-reveal><span class="l1">Zann is now seven apps and 5M+ users.</span><span class="l2">The suite has nowhere to announce itself.</span></h2>
         <figure class="fig" data-reveal>
           <div class="bf"><div class="u2">wordupapp.co</div>
-            <a class="zoom iw" href="assets/site.jpg" target="_blank" rel="noopener" aria-label="Open full screenshot">
+            <div class="iw">
               <img src="assets/site.jpg" width="1320" height="662" alt="Zann Language Learning Suite homepage: AI-powered language learning suite, store buttons, and 5+ million users from 228 countries">
               <span class="mk" style="left:29%;top:19%">1</span>
               <span class="mk" style="left:29%;top:52%">2</span>
               <span class="mk" style="left:50%;top:93%">3</span>
-            </a>
+            </div>
           </div>
           <figcaption class="cap">wordupapp.co, desktop, 2 Dec 2026</figcaption>
         </figure>
@@ -254,12 +264,12 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
         <h2 data-reveal><span class="l1">The app teaches words with faces, voice and AI.</span><span class="l2">The channels show stock footage, and went quiet.</span></h2>
         <figure class="fig" data-reveal>
           <div class="bf"><div class="u2">instagram.com/wordup.app</div>
-            <a class="zoom iw" href="assets/ig.jpg" target="_blank" rel="noopener" aria-label="Open full screenshot">
+            <div class="iw">
               <img src="assets/ig.jpg" width="1320" height="678" alt="WordUp Instagram profile with 87 posts and 4,197 followers, and a grid of stock-footage reels with a line of text on each">
               <span class="mk" style="left:47%;top:11%">1</span>
               <span class="mk" style="left:49%;top:78%">2</span>
               <span class="mk" style="left:10%;top:52%">3</span>
-            </a>
+            </div>
           </div>
           <figcaption class="cap">instagram.com/wordup.app, 2 Dec 2026</figcaption>
         </figure>
@@ -274,7 +284,6 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
           <li class="rng">TikTok · no WordUp or Zann account found</li>
           <li>Zann suite · no social home of its own</li>
         </ol>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>The short-form feeds where learners spend their time carry nothing from WordUp, so the people most likely to install never see the product working.</p></div>
         <div class="sub">
           <h3 class="t" data-reveal>What the current App Store listing already shows</h3>
           <div class="gal" data-reveal>
@@ -285,7 +294,7 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
             <figure><img src="assets/store-06.jpg" width="500" height="889" loading="lazy" decoding="async" alt="App Store screenshot: learn with artificial intelligence, writing feedback"><figcaption>Writing feedback<span>AI suggestions</span></figcaption></figure>
           </div>
           <p class="hint">Swipe for more</p>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>Every one of these screens is already a short-form clip: a word, a face, a spoken answer, an AI correction. The product is the footage, and it is not being used. That is a content library WordUp can reuse across the whole Zann suite, with no extra production needed to start.</p></div>
+        <div class="cost" data-reveal><span>What it's costing you</span><p>The people most likely to install never see the product working. Every one of these screens is already a short clip: a word, a face, a spoken answer, an AI correction. The product is the footage, and it isn&#x27;t being used.</p></div>
         </div>
       </div>
     </div>
