@@ -139,17 +139,22 @@ mark{color:inherit;background:linear-gradient(transparent 58%,color-mix(in srgb,
 .night .m-src span{color:var(--nink3)}
 .count{margin-bottom:56px}
 .tl{display:grid;gap:0;margin-top:8px}
-.tl li{position:relative;padding:0 0 32px 32px;font-weight:500;font-size:15px;color:var(--nink2);line-height:1.4}
-.tl li::before{content:"";position:absolute;left:4px;top:12px;bottom:-4px;width:1px;background:var(--nrule)}
+.tl li{position:relative;padding:0 0 32px 32px;font-weight:500;font-size:15px;color:var(--ink2);line-height:1.4}
+.night .tl li{color:var(--nink2)}
+.tl li::before{content:"";position:absolute;left:4px;top:12px;bottom:-4px;width:1px;background:var(--rule)}
+.night .tl li::before{background:var(--nrule)}
 .tl li:last-child::before{display:none}
-.tl li::after{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;border:1px solid var(--cream);background:var(--night)}
-.tl li.on{color:var(--cream)}
+.tl li::after{content:"";position:absolute;left:0;top:5px;width:9px;height:9px;border-radius:50%;border:1px solid var(--ink3);background:var(--paper)}
+.night .tl li::after{border-color:var(--cream);background:var(--night)}
+.tl li.on{color:var(--ink)}
+.night .tl li.on{color:var(--cream)}
 .tl li.on::after{background:var(--gold);border-color:var(--gold);width:11px;height:11px;left:-1px;top:4px}
 .tl li.rng::before{width:4px;left:2px;background:var(--gold)}
 @media(min-width:760px){
   .tl{grid-template-columns:repeat(4,1fr)}
   .tl li{padding:28px 16px 0 0}
-  .tl li::before{left:0;right:0;top:5px;bottom:auto;width:auto;height:1px;background:var(--nrule)}
+  .tl li::before{left:0;right:0;top:5px;bottom:auto;width:auto;height:1px;background:var(--rule)}
+  .night .tl li::before{background:var(--nrule)}
   .tl li.rng::before{width:auto;height:4px;left:0;top:3px}
   .tl li::after{left:0;top:1px}
   .tl li.on::after{left:-1px;top:0}
@@ -174,6 +179,11 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
 .night .cost{border-color:var(--gold)}
 .night .cost span{color:var(--gold)}
 .night .cost p{color:var(--cream)}
+.night .notes li{color:var(--nink2)}
+.night .notes b{color:var(--cream)}
+.night .gal figcaption{color:var(--cream)}
+.night .gal figcaption span{color:var(--nink2)}
+.night .sub .t,.night h3.t{color:var(--cream)}
 </style>
 </head>
 <body>
@@ -218,12 +228,12 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
         <h2 data-reveal><span class="l1">Foodnoms announces every release and every sale itself.</span><span class="l2">Each post reaches a few hundred people.</span></h2>
         <figure class="fig" data-reveal>
           <div class="bf"><div class="u2">x.com/food_noms</div>
-            <a class="zoom iw" href="assets/x-blackfriday.jpg" target="_blank" rel="noopener" aria-label="Open full screenshot">
+            <div class="iw">
               <img src="assets/x-blackfriday.jpg" width="1100" height="1500" alt="Foodnoms X account showing the 27 Nov Black Friday post, 50% off your first year of Foodnoms+, with 318 views, and the pinned 22 Oct release post above it with 906 views">
               <span class="mk" style="left:50%;top:67%">1</span>
               <span class="mk" style="left:35%;top:50%">2</span>
               <span class="mk" style="left:50%;top:19%">3</span>
-            </a>
+            </div>
           </div>
           <figcaption class="cap">x.com/food_noms, 2 Dec 2026</figcaption>
         </figure>
@@ -232,16 +242,7 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
           <li><b>2</b><span>The offer is on a clean, on-brand card. The work of making the post is already done.</span></li>
           <li><b>3</b><span>The pinned 22 Oct release post, which added iPhone Duo support, has <mark>906 views</mark>. That is the high end of what the account gets.</span></li>
         </ol>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>The sale was on Foodnoms+, the plan that unlocks AI photo logging. It was announced in the one place the app talks, and 318 people saw it. Ryan is doing all of this himself, and it shows in the consistency. The limit is who each post can reach.</p></div>
-        <ol class="tl" data-reveal>
-          <li class="rng">27 Nov · Black Friday, 50% off · 318 views</li>
-          <li>4 Nov · release notes · 675 views</li>
-          <li>22 Oct · 2026.18, iPhone Duo support · 906 views</li>
-          <li>14 Sep · iOS 27 update · 584 views</li>
-          <li>4 Sep · 2026.14, Calorie Balance widget · 273 views</li>
-          <li class="rng">Audience · 1,261 followers on @food_noms, 1,968 on Ryan&#x27;s own account, 743 on Instagram</li>
-        </ol>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>The app has more than 8,000 App Store ratings at 4.7 stars, and the account that announces its news has 1,261 followers. The people who already love it hear about each release. Almost nobody else does.</p></div>
+        <div class="cost" data-reveal><span>What it's costing you</span><p>Ryan is announcing every release and every sale himself, and only the people already following hear about it. More than 8,000 people rate the app 4.7 stars, and almost nobody outside that group knows it exists.</p></div>
       </div>
     </div>
   </div>
@@ -262,12 +263,12 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
         <h2 data-reveal><span class="l1">Foodnoms MCP is growing with no promotion at all.</span><span class="l2">The official launch is the moment a video pays for itself.</span></h2>
         <figure class="fig" data-reveal>
           <div class="bf"><div class="u2">x.com/ryanashcraft</div>
-            <a class="zoom iw" href="assets/x-mcp.jpg" target="_blank" rel="noopener" aria-label="Open full screenshot">
+            <div class="iw">
               <img src="assets/x-mcp.jpg" width="590" height="757" alt="Two posts by Ryan Ashcraft on 20 Oct: a chart of Foodnoms MCP daily uniques at 115, up 219 percent against 20 Sep, with 673 views, and a follow-up saying 1K foods logged through MCP with very little promotion and an official launch coming soon, with 110 views">
               <span class="mk" style="left:18%;top:13%">1</span>
               <span class="mk" style="left:75%;top:79%">2</span>
               <span class="mk" style="left:51%;top:88%">3</span>
-            </a>
+            </div>
           </div>
           <figcaption class="cap">x.com/ryanashcraft, 20 Oct 2026</figcaption>
         </figure>
@@ -276,13 +277,7 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
           <li><b>2</b><span>The chart post reached <mark>673 views</mark>. This is the strongest growth story on either account.</span></li>
           <li><b>3</b><span><mark>&quot;Working towards an official launch soon!&quot;</mark> The follow-up, which says this, was seen about 110 times.</span></li>
         </ol>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>A product people are finding on their own, with a launch still ahead, is the best case for a short video. The launch will be announced on an account that reaches a few hundred people per post. The foods logged and the daily users are a story that deserves a bigger room.</p></div>
-        <ol class="tl" data-reveal>
-          <li>Help page live · foodnoms.com/help/mcp explains how to log food from Claude and ChatGPT</li>
-          <li class="rng">Needs Foodnoms+ and a Foodnoms Cloud account to work</li>
-          <li>News page · no launch announcement posted yet</li>
-        </ol>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>MCP sits behind the paid plan, so every person it reaches is a subscriber or a potential one. We could not find an official launch announcement on foodnoms.com as of 2 Dec.</p></div>
+        <div class="cost" data-reveal><span>What it's costing you</span><p>A product people are finding on their own, with an official launch still ahead, is the best case there is for video. Launched to the same few hundred people, it stays a quiet win.</p></div>
       </div>
     </div>
   </div>
@@ -305,12 +300,12 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
         <h2 data-reveal><span class="l1">January is four weeks away, when most people start tracking food.</span><span class="l2">The AI photo hook is shown as a still, not in motion.</span></h2>
         <figure class="fig" data-reveal>
           <div class="bf"><div class="u2">foodnoms.com</div>
-            <a class="zoom iw" href="assets/site.jpg" target="_blank" rel="noopener" aria-label="Open full screenshot">
+            <div class="iw">
               <img src="assets/site.jpg" width="1320" height="825" alt="Foodnoms homepage: Build Muscle with Foodnoms, a row of iPhone screenshots including the Snap Your Meal camera screen, and a Get the App button">
               <span class="mk" style="left:50%;top:26%">1</span>
               <span class="mk" style="left:23%;top:66%">2</span>
               <span class="mk" style="left:50%;top:43%">3</span>
-            </a>
+            </div>
           </div>
           <figcaption class="cap">foodnoms.com, desktop, 2 Dec 2026</figcaption>
         </figure>
@@ -319,15 +314,14 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
           <li><b>2</b><span><mark>Snap Your Meal</mark> is on the page, but as a still phone screenshot. Nothing on the page shows it being used.</span></li>
           <li><b>3</b><span>The single action is the App Store button. There is no clip to watch before you decide.</span></li>
         </ol>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>People start tracking food in January and judge an app in seconds. The site and listing explain the app well in words and stills. Nothing shows how fast one meal gets logged.</p></div>
         <figure class="fig" data-reveal>
           <div class="bf"><div class="u2">instagram.com/foodnomsapp</div>
-            <a class="zoom iw" href="assets/ig.jpg" target="_blank" rel="noopener" aria-label="Open full screenshot">
+            <div class="iw">
               <img src="assets/ig.jpg" width="820" height="770" alt="Foodnoms Instagram profile with 35 posts and 743 followers, with a reel about weighing your food, a Voice Entry card and a Major Foodnoms Update card">
               <span class="mk" style="left:49%;top:12%">1</span>
               <span class="mk" style="left:17%;top:80%">2</span>
               <span class="mk" style="left:50%;top:94%">3</span>
-            </a>
+            </div>
           </div>
           <figcaption class="cap">instagram.com/foodnomsapp, 2 Dec 2026</figcaption>
         </figure>
@@ -336,7 +330,6 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
           <li><b>2</b><span>The newest post is a reel from <mark>6 Jan 2026</mark>. It shows the app in use, which is the format that works.</span></li>
           <li><b>3</b><span>Most of the grid is update cards and feature graphics. Nothing since January.</span></li>
         </ol>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>The one reel that shows the app in use is the right idea, and it has not been followed up in eleven months, right as January approaches.</p></div>
         <div class="sub">
           <h3 class="t" data-reveal>What the current App Store listing already shows</h3>
           <div class="gal" data-reveal>
@@ -345,7 +338,7 @@ footer .by a{text-decoration:underline;text-underline-offset:2px}
             <figure><img src="assets/store-01.jpg" width="600" height="1300" loading="lazy" decoding="async" alt="App Store screenshot: Simple Nutrition Tracking, the food log with calorie, carb, fat and protein goals"><figcaption>Simple Nutrition Tracking<span>Goals and food log</span></figcaption></figure>
           </div>
           <p class="hint">Swipe for more</p>
-        <div class="cost" data-reveal><span>What it's costing you</span><p>The photo screen already tells a story in order: a photo, then each food found. It is a short clip, frozen into a still. That one clip, cut for TikTok, Reels and Shorts, is what January traffic should meet.</p></div>
+        <div class="cost" data-reveal><span>What it's costing you</span><p>People start tracking food in January and decide on an app in seconds. Nothing out there shows a meal being logged from one photo, and that clip is what January traffic should meet.</p></div>
         </div>
       </div>
     </div>
