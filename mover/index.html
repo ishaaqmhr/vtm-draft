@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mover: 4-week validation outline</title>
+<meta name="description" content="Four-week outline for testing Mover 0.1.0 in the market.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FEF9DB;
+  --paper2:#F5EEC9;
+  --card:#FFFDF2;
+  --ink:#2E2A19;
+  --ink2:#4B4632;
+  --ink3:#6B6650;
+  --gold:#936A00;
+  --gold-bright:#F1BF4E;
+  --rule:rgba(46,42,25,.13);
+  --night:#1B1A18;
+  --night-ink:#F2E6D2;
+  --night-muted:#B6AD9B;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  line-height:1.58;
+  letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:940px;margin:0 auto;padding:0 18px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+
+.top{
+  position:sticky;top:0;z-index:20;
+  background:rgba(254,249,219,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.top .wrap{
+  height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.brand img{width:24px;height:24px;border-radius:6px;border:1px solid var(--rule)}
+.switch{display:flex;gap:6px}
+.switch a{
+  text-decoration:none;font-size:13px;font-weight:600;
+  padding:6px 12px;border-radius:999px;color:var(--ink3);
+}
+.switch a:hover{color:var(--ink);background:var(--paper2)}
+.switch a.active{background:var(--ink);color:var(--paper)}
+
+header{padding:48px 0 36px;border-bottom:1px solid var(--rule)}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 14px}
+h1{font-weight:700;font-size:clamp(34px,6.2vw,62px);line-height:1.03;letter-spacing:-.04em;margin:0}
+h1 span{display:block}
+h1 span+span{color:var(--gold)}
+.lede{font-size:clamp(16.5px,2vw,19px);color:var(--ink2);max-width:52ch;margin:18px 0 0}
+
+section{padding:48px 0;border-bottom:1px solid var(--rule)}
+@media(min-width:720px){section{padding:64px 0}}
+h2{font-weight:700;font-size:clamp(24px,3.8vw,38px);line-height:1.08;letter-spacing:-.035em;margin:0 0 18px}
+h2 span{display:block}
+h2 span+span{color:var(--gold)}
+h3{font-weight:600;font-size:17px;letter-spacing:-.02em;margin:0 0 6px;color:var(--ink)}
+p{margin:0 0 14px;color:var(--ink2);font-size:15.5px;max-width:64ch}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+li{position:relative;padding-left:18px;color:var(--ink2);font-size:15.5px}
+li::before{content:"";position:absolute;left:0;top:10px;width:6px;height:6px;border-radius:50%;background:var(--ink)}
+
+.gap{display:grid;gap:22px;margin-top:22px}
+@media(min-width:720px){.gap{grid-template-columns:repeat(2,1fr)}}
+.gap div{border-top:2px solid var(--ink);padding-top:14px}
+.gap b{display:block;font-weight:700;font-size:32px;letter-spacing:-.04em;line-height:1.05;margin-bottom:8px}
+.gap p{font-size:15px;margin:0}
+
+.phase{display:grid;gap:18px;padding:28px 0;border-top:1px solid var(--rule)}
+.phase:first-of-type{border-top:0;padding-top:6px}
+@media(min-width:800px){.phase{grid-template-columns:170px 1fr;gap:36px}}
+.ph-head .num{font-size:38px;font-weight:700;letter-spacing:-.04em;line-height:1;display:block;color:var(--gold)}
+.ph-head .t{font-weight:700;font-size:19px;letter-spacing:-.02em;display:block;margin-top:6px}
+.ph-head .when{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);display:block;margin-top:4px}
+
+.pillars{display:grid;gap:12px;margin-top:18px}
+@media(min-width:720px){.pillars{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:920px){.pillars{grid-template-columns:repeat(5,1fr)}}
+.pillars div{background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:15px}
+.pillars h3{font-size:15.5px;margin:0 0 5px}
+.pillars p{font-size:13.5px;margin:0;color:var(--ink3);line-height:1.45}
+.pillars b{display:block;color:var(--gold);font-size:13.5px;margin-bottom:3px}
+
+.two{display:grid;gap:30px;margin-top:20px}
+@media(min-width:760px){.two{grid-template-columns:1fr 1fr}}
+.label{
+  font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--gold);margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--rule);
+}
+
+.data-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:10px;
+  padding:10px 16px;border-radius:10px;background:var(--night);color:var(--night-ink);
+  text-decoration:none;font-size:14px;font-weight:600;
+}
+.data-link span{color:var(--gold-bright)}
+
+footer{padding:34px 0 52px;font-size:13.5px;color:var(--ink3)}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Pages">
+  <div class="wrap">
+    <a class="brand" href="./">
+      <img src="assets/app-icon-512.png" alt="Mover">
+      <span>Mover · Notes</span>
+    </a>
+    <div class="switch">
+      <a class="active" href="./">4-week outline</a>
+      <a href="data/">Market data</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Mover · December 2026</p>
+    <h1><span>Mover</span><span>Four-week outline.</span></h1>
+    <p class="lede">A simple four-week market validation phase to put 0.1.0 in front of strangers, see how the workflow runs in practice, and read real numbers before deciding January volume.</p>
+  </div>
+</header>
+
+<section id="baseline" data-track>
+  <div class="wrap">
+    <h2><span>Where things stand.</span><span>Works for us. Untested on strangers.</span></h2>
+    <div class="gap">
+      <div><b>0.1.0</b><p>A real desktop app now, completely different from April's terminal build.</p></div>
+      <div><b>No baseline yet</b><p>We do not have data yet on how cold strangers react, pay at $19/mo, install, or stick with 0.1.0.</p></div>
+    </div>
+    <p style="margin-top:24px">Rather than over-planning or guessing piece counts upfront, these four weeks are about putting real tests out across a few clear channels, watching what gets a genuine response, and using that data to decide what deserves more volume in January.</p>
+  </div>
+</section>
+
+<section id="shape" data-track>
+  <div class="wrap">
+    <h2><span>The four weeks.</span><span>Simple shape, no guessed quotas.</span></h2>
+
+    <div class="phase">
+      <div class="ph-head"><span class="num">01</span><span class="t">Setup &amp; first wave</span><span class="when">Week 1</span></div>
+      <div>
+        <ul>
+          <li>Align on the open points below (pricing, basic tracking, install check, autonomy split).</li>
+          <li>Get official profiles clean in Mover's look, pointing to moveros.dev in plain buyer language.</li>
+          <li>Put the first real pieces and X/Reddit touchpoints live to see how the workflow feels in practice.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-head"><span class="num">02-04</span><span class="t">Live tests</span><span class="when">Weeks 2 to 4</span></div>
+      <div>
+        <ul>
+          <li>Test distinct angles (busy operators already paying for AI, accountability/self-improvement, real-app clips) from one shared shoot across X, Instagram, and TikTok (no music).</li>
+          <li>Keep founder-voice X replies running via a light weekly pack you can review and send in minutes.</li>
+          <li>Build an honest, disclosed presence on Reddit and seed Mover's footprint for AI search (directories, fresh threads, plain-HTML compare pages).</li>
+          <li>Adjust week by week based on real replies, clicks, and signups rather than locking into blind volume.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="ph-head"><span class="num">04</span><span class="t">Data review</span><span class="when">End of week 4</span></div>
+      <div>
+        <ul>
+          <li>Look at the real stranger numbers together: desktop visits, replies, paid orders, activations, and refunds.</li>
+          <li>See what pulled, what missed, and whether any pricing or onboarding change makes sense for January.</li>
+          <li>Set real January volume behind whatever actually worked.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="channels" data-track>
+  <div class="wrap">
+    <h2><span>Channels to test.</span><span>What each lane is for.</span></h2>
+    <div class="pillars">
+      <div><h3>X</h3><p><b>Desktop buyers.</b>Founder replies and short real-app clips.</p></div>
+      <div><h3>Reddit</h3><p><b>Cold discovery.</b>Disclosed answers and rule-checked demos.</p></div>
+      <div><h3>Short video</h3><p><b>Reach and taste.</b>IG and TikTok mirrored from one shoot.</p></div>
+      <div><h3>AI search</h3><p><b>Get named.</b>Directories, fresh threads, plain HTML.</p></div>
+      <div><h3>Onboarding</h3><p><b>Activation.</b>Clean install check and early buyer follow-up.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="open-points" data-track>
+  <div class="wrap">
+    <h2><span>Open points to talk through.</span><span>Before week 1 starts.</span></h2>
+    <div class="two">
+      <div>
+        <p class="label">Topics to align on</p>
+        <ul>
+          <li><b>Pricing &amp; annual option:</b> live $19/mo on moveros.dev (replacing £100/mo) and whether an annual option makes sense now or in January.</li>
+          <li><b>Basic weekly numbers:</b> site visits (one lightweight tag), Polar orders, where buyers found us, license activations, and refunds.</li>
+          <li><b>0.1.0 install check:</b> one clean install run plus a plain Windows heads-up before checkout.</li>
+          <li><b>Founder X flow:</b> ~15 minutes a week on drafted replies (official Mover X covers if Handover gets busy).</li>
+          <li><b>Autonomy split:</b> you confirm anything on moveros.dev, pricing, handles, or your personal accounts; I run creative and brand execution.</li>
+          <li><b>1-page working agreement:</b> rev-share cap, 30/70 + 12-month tail, and annual split mechanics.</li>
+        </ul>
+      </div>
+      <div>
+        <p class="label">Numbers we read at week 4</p>
+        <ul>
+          <li>Desktop visits to moveros.dev</li>
+          <li>Real replies, comments, and buyer questions</li>
+          <li>Stranger paid signups (and source via Polar checkout field)</li>
+          <li>License activations and 30-day refunds</li>
+          <li>Which 1 to 2 angles actually pull desktop buyers</li>
+        </ul>
+        <p style="margin-top:20px;font-size:14.5px;">Full benchmarks, churn datasets, and unit-economics math behind these points sit on the companion data page.</p>
+        <a class="data-link" href="data/">Open market data &amp; math <span>-&gt;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Mover 4-Week Outline · Private working notes</div>
+</footer>
+
+<script src="/vtm-track.js" data-slug="mover-plan" data-sections="1" defer></script>
+</body>
+</html>

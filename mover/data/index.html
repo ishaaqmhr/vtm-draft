@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Mover: market data &amp; unit economics</title>
+<meta name="description" content="Recorded baseline, desktop app benchmarks, churn datasets, and unit-economics math for Mover.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FEF9DB;
+  --paper2:#F5EEC9;
+  --card:#FFFDF2;
+  --ink:#2E2A19;
+  --ink2:#4B4632;
+  --ink3:#6B6650;
+  --gold:#936A00;
+  --gold-bright:#F1BF4E;
+  --rule:rgba(46,42,25,.13);
+  --night:#1B1A18;
+  --night2:#252420;
+  --night-ink:#F2E6D2;
+  --night-muted:#B6AD9B;
+  --night-rule:rgba(242,230,210,.14);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:"Schibsted Grotesk",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  line-height:1.56;
+  letter-spacing:-0.01em;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 18px}
+@media(min-width:720px){.wrap{padding:0 32px}}
+
+.top{
+  position:sticky;top:0;z-index:20;
+  background:rgba(254,249,219,.94);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--rule);
+}
+.top .wrap{
+  height:56px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.brand img{width:24px;height:24px;border-radius:6px;border:1px solid var(--rule)}
+.switch{display:flex;gap:6px}
+.switch a{
+  text-decoration:none;font-size:13px;font-weight:600;
+  padding:6px 12px;border-radius:999px;color:var(--ink3);
+}
+.switch a:hover{color:var(--ink);background:var(--paper2)}
+.switch a.active{background:var(--ink);color:var(--paper)}
+
+header{padding:48px 0 34px;border-bottom:1px solid var(--rule)}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin:0 0 12px}
+h1{font-weight:700;font-size:clamp(32px,5.4vw,54px);line-height:1.04;letter-spacing:-.04em;margin:0}
+h1 span{display:block}
+h1 span+span{color:var(--gold)}
+.lede{font-size:16.5px;color:var(--ink2);max-width:58ch;margin:14px 0 0}
+
+.stat-row{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin-top:24px}
+@media(max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--night);color:var(--night-ink);border-radius:12px;padding:16px}
+.stat b{display:block;font-size:28px;letter-spacing:-.04em;line-height:1;color:var(--gold-bright)}
+.stat span{display:block;font-size:12.5px;color:var(--night-muted);margin-top:6px;line-height:1.4}
+
+section{padding:46px 0;border-bottom:1px solid var(--rule)}
+h2{font-weight:700;font-size:clamp(22px,3.2vw,31px);line-height:1.12;letter-spacing:-.03em;margin:0 0 16px}
+h3{font-weight:600;font-size:16.5px;letter-spacing:-.02em;margin:0 0 8px}
+p{margin:0 0 12px;color:var(--ink2);font-size:15px}
+ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+li{position:relative;padding-left:18px;font-size:14.5px;color:var(--ink2)}
+li::before{content:"";position:absolute;left:0;top:9px;width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+.grid-2{display:grid;gap:16px}
+.grid-3{display:grid;gap:14px}
+@media(min-width:760px){.grid-2{grid-template-columns:1fr 1fr}.grid-3{grid-template-columns:repeat(3,1fr)}}
+
+.card{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:20px}
+.table-wrap{background:var(--card);border:1px solid var(--rule);border-radius:14px;overflow-x:auto;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:12px;font-weight:600;color:var(--ink3);background:var(--paper2);padding:11px 14px;border-bottom:1px solid var(--rule)}
+td{padding:12px 14px;border-bottom:1px solid var(--rule);vertical-align:top;line-height:1.45}
+tr:last-child td{border-bottom:0}
+
+.cite{font-size:12px;color:var(--ink3);margin-top:12px}
+footer{padding:32px 0 50px;font-size:13.5px;color:var(--ink3);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+</style>
+</head>
+<body>
+
+<nav class="top" aria-label="Pages">
+  <div class="wrap">
+    <a class="brand" href="../">
+      <img src="../assets/app-icon-512.png" alt="Mover">
+      <span>Mover · Notes</span>
+    </a>
+    <div class="switch">
+      <a href="../">4-week outline</a>
+      <a class="active" href="./">Market data</a>
+    </div>
+  </div>
+</nav>
+
+<header>
+  <div class="wrap">
+    <p class="kicker">Mover · Market Data &amp; Unit Economics · 3 December 2026</p>
+    <h1><span>Pulled data &amp; benchmarks.</span><span>Sources and exact math.</span></h1>
+    <p class="lede">Mover's recorded handover baseline alongside 2025-2026 desktop AI app benchmarks, retention datasets, and modeled unit economics at $19/month USD. Sources are named on every section.</p>
+    <div class="stat-row">
+      <div class="stat"><b>~£12.03</b><span>Est. net per sub/mo at $19 USD after VAT &amp; Polar fees (~£3.61 at 30%)</span></div>
+      <div class="stat"><b>70-90%</b><span>Mobile-to-desktop click drop-off (Mover April: 69% mobile, 0 sales)</span></div>
+      <div class="stat"><b>15-40%</b><span>Month 1 to Month 2 renewal drop on monthly AI/productivity apps</span></div>
+      <div class="stat"><b>23% GRR</b><span>Median 12-month retention for AI apps priced under $50/mo</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="recorded-baseline" data-track>
+  <div class="wrap">
+    <h2>1. Mover's recorded baseline (handover files)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Recorded fact</th>
+            <th>Source file</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Paid history</strong></td>
+            <td>4 buyers total ($49 one-off, April terminal build); 0 paid sales since 30 Apr; 0 monthly renewals yet</td>
+            <td>ICP-SUMMARY.md</td>
+          </tr>
+          <tr>
+            <td><strong>Source of April sales</strong></td>
+            <td>4 of 4 attributed sales came from X replies in live threads</td>
+            <td>POSITIONING-AND-BRAND-CORE.md</td>
+          </tr>
+          <tr>
+            <td><strong>Mobile vs desktop visits</strong></td>
+            <td>69% of April pageviews (43 of 62) were mobile; 0 mobile conversions</td>
+            <td>ICP-SUMMARY.md</td>
+          </tr>
+          <tr>
+            <td><strong>AI search citations</strong></td>
+            <td>Named in 0 of 6 ChatGPT answers for Mover's buyer questions</td>
+            <td>POSITIONING-AND-BRAND-CORE.md</td>
+          </tr>
+          <tr>
+            <td><strong>Reddit mentions</strong></td>
+            <td>0 mentions across r/ClaudeAI, r/ClaudeCode, r/ObsidianMD, r/productivity</td>
+            <td>SEO-GEO-REDDIT-FINDINGS.md</td>
+          </tr>
+          <tr>
+            <td><strong>Pricing copy test</strong></td>
+            <td>"One payment, no subscription" was the #1 stopping line (6/8 readers, 0 distrust)</td>
+            <td>VOC-AND-BUYER-LANGUAGE.md</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cite">Note: April's 1-of-4 setup rate was on the old terminal prototype. Stranger setup and retention on 0.1.0 are currently unmeasured.</p>
+  </div>
+</section>
+
+<section id="distribution-install" data-track>
+  <div class="wrap">
+    <h2>2. Desktop app distribution &amp; install benchmarks</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Channel benchmarks (indie desktop apps)</h3>
+        <ul>
+          <li><strong>Mobile-to-desktop drop-off:</strong> 70% to 90% loss on clicks from mobile TikTok/Reels in-app browsers toward desktop software.</li>
+          <li><strong>X video vs launch posts:</strong> Video posts popped 32% vs 7% for images in the handover set. MausBot (BYO-AI desktop app) got 246.7k views on a 6-word reaction + screen clip vs 11.9k on its Product Hunt post.</li>
+          <li><strong>Niche Reddit:</strong> Elephas (Mac AI assistant) reported $0 to $3,000 MRR in 6 months across 15+ niche subreddits before adding SEO. Fresh threads rank on Google for ~5 days and feed Perplexity.</li>
+          <li><strong>Zero-audience median:</strong> Typical indie desktop apps on r/macapps, r/SaaS, and Indie Hackers take 6 to 9 months to reach $1,000 MRR.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Unsigned Windows SmartScreen data</h3>
+        <ul>
+          <li><strong>Install drop:</strong> Independent Windows app developers document 30% to 70% drop-off from download click to completed install on unsigned .exe / .msi binaries.</li>
+          <li><strong>2025-2026 Microsoft rules:</strong> Standard OV/EV code-signing certificates no longer bypass SmartScreen on Day 1 without accumulated download reputation; Microsoft Store (MSIX) packages are auto-signed.</li>
+          <li><strong>Pay-first interaction:</strong> Showing SmartScreen after card entry increases 30-day refund requests; Visa's VAMP dispute ceiling sits at 1.5%.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cite">Sources: Mover handover (ICP-SUMMARY, COMPETITOR-MAP, REELS-FORMULAS); Elephas &amp; MausBot public timelines; Microsoft SmartScreen developer docs; Visa VAMP guidelines.</p>
+  </div>
+</section>
+
+<section id="churn-pricing" data-track>
+  <div class="wrap">
+    <h2>3. Sub-$50 AI churn &amp; peer pricing models</h2>
+    <div class="grid-2">
+      <div class="card">
+        <h3>Retention datasets (2025-2026)</h3>
+        <ul>
+          <li><strong>ChartMogul (Dec 2025, ~3,500 companies):</strong> AI-native apps priced under $50/mo hold a median 23% 12-month GRR (~10% to 12% effective monthly churn, ~30% faster churn than non-AI SaaS).</li>
+          <li><strong>RevenueCat (2025/2026):</strong> Monthly productivity and AI apps lose 15% to 40% at the first renewal (Month 1 to Month 2); 35% to 48% of a cohort survives to Month 6.</li>
+          <li><strong>Modeled $19/mo LTV:</strong> At 8% refunds, 20% Month-1 churn, and 8% ongoing monthly churn, average gross LTV per monthly buyer lands around <strong>$95 to $115</strong> (compared with $149 to $179 upfront on an annual option).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>How direct BYO-AI desktop peers price</h3>
+        <ul>
+          <li><strong>BoltAI:</strong> One-time perpetual license ($19-$39 early, $79-$199 Pro+) + optional renewals.</li>
+          <li><strong>TypingMind &amp; Kerlig:</strong> One-time licenses ($39-$198 and $49-$79) paired with BYO API/AI plans.</li>
+          <li><strong>MacWhisper:</strong> Free local tier + €64 one-time Pro.</li>
+          <li><strong>Alter:</strong> Free tier for BYOK; paid subscription covers bundled cloud credits.</li>
+          <li><strong>Sunsama ($20-$25/mo standalone):</strong> No freemium, 14-day free trial, plus 30-minute founder onboarding calls.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cite">Sources: ChartMogul The AI Churn Wave (Dec 2025); RevenueCat State of Subscription Apps (2025/2026); public peer pricing pages (verified Dec 2026).</p>
+  </div>
+</section>
+
+<section id="unit-math" data-track>
+  <div class="wrap">
+    <h2>4. Unit economics &amp; 6-month scenario math ($19/mo USD)</h2>
+    <p><strong>Per-subscriber math:</strong> $19/mo USD (~£15.00 gross) minus ~20% VAT/sales tax and published Polar MoR fees (4.5% + $0.40 legacy / 5% + $0.50 Starter, plus +1.5% international cards) = <strong>~£12.03 estimated net/sub/month</strong> (to confirm on first Polar statement). At 30% ongoing = <strong>~£3.61/sub/month</strong> (~139 active subs for £500/mo).</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Modeled Scenario (Monthly-Only)</th>
+            <th>Month 1 Active</th>
+            <th>Month 3 Active</th>
+            <th>Month 6 Active</th>
+            <th>Cum. Net (M1-M6)</th>
+            <th>Clears £2,500 (208 sub-mos)</th>
+            <th>Clears £3,500 (291 sub-mos)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Slow</strong><br><span style="color:var(--ink3);font-size:12px;">4-&gt;10 new/mo · 10% refunds · 25% M1 / 10% churn</span></td>
+            <td>~4 subs (£43)</td>
+            <td>~13 subs</td>
+            <td>~29 subs</td>
+            <td><strong>£1,128</strong></td>
+            <td>Month 10 (6-mo cap triggers first)</td>
+            <td>Month 11 (6-mo cap triggers first)</td>
+          </tr>
+          <tr>
+            <td><strong>2. Base Case</strong><br><span style="color:var(--ink3);font-size:12px;">10-&gt;35 new/mo · 8% refunds · 20% M1 / 8% churn</span></td>
+            <td>~9 subs (£111)</td>
+            <td>~39 subs</td>
+            <td>~100 subs</td>
+            <td><strong>£3,664</strong></td>
+            <td>Early Month 6</td>
+            <td>Late Month 6 (2-4 wks later)</td>
+          </tr>
+          <tr>
+            <td><strong>3. Fast Breakout</strong><br><span style="color:var(--ink3);font-size:12px;">25-&gt;110 new/mo · 5% refunds · 15% M1 / 6% churn</span></td>
+            <td>~24 subs (£286)</td>
+            <td>~117 subs</td>
+            <td>~334 subs</td>
+            <td><strong>£11,688</strong></td>
+            <td>Early Month 4</td>
+            <td>Mid Month 4 (2 wks later)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-3" style="margin-top:18px;">
+      <div class="card">
+        <h3>UK retainer reference</h3>
+        <p style="margin:0;font-size:14px;">Typical UK freelance growth/creative retainers run £1,500 to £3,000/month upfront (£3k-£9k over 2-3 months regardless of sales). A fixed cap at £2,500-£3,500 paid only out of real sales replaces upfront cash with zero founder downside.</p>
+      </div>
+      <div class="card">
+        <h3>Effect of faster growth or annual</h3>
+        <p style="margin:0;font-size:14px;">Because the recoupment cap is fixed, faster traction (or ~31 annual passes at $149-$179) does not increase the 100% payout. It clears the cap in Month 2 to 4 instead of Month 6, starting the 70% founder share months earlier.</p>
+      </div>
+      <div class="card">
+        <h3>Effect of a 6-month backstop</h3>
+        <p style="margin:0;font-size:14px;">If growth tracks the Slow scenario (£1,128 cumulative net at Month 6), a 6-month time limit flips everything to 30/70 from Month 7 automatically.</p>
+      </div>
+    </div>
+    <p class="cite">Sources: Published Polar MoR pricing (verified Dec 2026); ChartMogul &amp; RevenueCat churn benchmarks; UK agency/rev-share market benchmarks (30-40% standard range for zero-retainer growth co-pilot + 12-24 month customer tail).</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="width:100%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+    <span>Mover Market Data · Private working notes</span>
+    <a href="../">&lt;- Back to 4-week outline</a>
+  </div>
+</footer>
+
+<script src="/vtm-track.js" data-slug="mover-data" data-sections="1" defer></script>
+</body>
+</html>
